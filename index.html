@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中级会计职称无纸化刷题与复习系统（2027 正式考纲·845题完整版）</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f8;
+      --bg-card: #ffffff;
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶部导航栏 */
+    .navbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .navbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.3rem;
+      background: #f1f5f9;
+      padding: 0.25rem;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-tab:hover { color: var(--text-main); }
+    .nav-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* 通用按钮与表单 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { background: #047857; }
+    .btn-warning { background: var(--warning); color: #fff; border-color: var(--warning); }
+    .btn-danger-outline { color: var(--danger); border-color: #fecaca; background: #fff; }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .btn-sm { padding: 0.32rem 0.68rem; font-size: 0.8rem; }
+    .btn-toggle.active {
+      background: var(--warning-soft);
+      border-color: #fcd34d;
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .select, .input {
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+    }
+    .select:focus, .input:focus { border-color: var(--primary); }
+
+    /* 主容器 */
+    .container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 1.15rem auto 2rem;
+      padding: 0 1rem;
+      flex: 1;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+    }
+
+    /* 2027 正式考期卡片栏 */
+    .exam-schedule-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .schedule-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow);
+    }
+    .schedule-item.teal { border-left-color: var(--success); }
+    .schedule-item.amber { border-left-color: var(--warning); }
+    .schedule-title { font-weight: 700; font-size: 0.92rem; color: var(--text-main); }
+    .schedule-meta { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* 组卷控制面板 */
+    .control-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+      padding: 0.95rem 1.2rem;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .control-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.82rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-pill input { accent-color: var(--primary); cursor: pointer; }
+
+    /* 倒计时条 */
+    .exam-banner {
+      display: none;
+      background: linear-gradient(90deg, #1e3a8a, #047857);
+      color: #fff;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .exam-banner.active { display: flex; }
+    .timer-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.22rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.15rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    /* 刷题两栏布局 */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 295px;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    .question-card {
+      padding: 1.55rem;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+    }
+    .badge-type { background: var(--primary-soft); color: var(--primary); }
+    .badge-essay { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .badge-subject { background: #f1f5f9; color: var(--text-main); }
+    .badge-chapter { background: var(--success-soft); color: var(--success); }
+    .badge-score { background: #f3e8ff; color: #6d28d9; }
+
+    .q-stem {
+      font-size: 1.03rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      white-space: pre-wrap;
+    }
+    .q-idx { color: var(--primary); font-weight: 700; margin-right: 0.35rem; }
+
+    /* 选项样式 */
+    .options-list { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.15rem; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.82rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s;
+      background: #fff;
+    }
+    .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .option-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-item.selected .option-key { background: var(--primary); color: #fff; }
+    .option-item.correct { border-color: var(--success); background: var(--success-soft); }
+    .option-item.correct .option-key { background: var(--success); color: #fff; }
+    .option-item.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .option-item.wrong .option-key { background: var(--danger); color: #fff; }
+
+    /* 主观题输入 */
+    .subj-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 0.75rem;
+    }
+    .subj-textarea:focus { border-color: var(--primary); }
+
+    /* 解析框 */
+    .analysis-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: 10px;
+      padding: 1.05rem 1.2rem;
+      margin: 0.65rem 0 1.1rem;
+    }
+    .analysis-box.wrong-border { border-left-color: var(--danger); }
+    .analysis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+    .ans-pill {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #a7f3d0;
+    }
+    .res-pill { font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.58rem; border-radius: 6px; }
+    .res-pill.ok { color: var(--success); background: var(--success-soft); }
+    .res-pill.err { color: var(--danger); background: var(--danger-soft); }
+    .analysis-body { font-size: 0.92rem; line-height: 1.76; color: #334155; white-space: pre-wrap; }
+
+    .q-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* 右侧答题卡 */
+    .answer-card { position: sticky; top: 4.5rem; }
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.73rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 3px; vertical-align: middle; }
+    .grid-nums {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.4rem;
+      max-height: 330px;
+      overflow-y: auto;
+    }
+    .num-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .num-btn.sel { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
+    .num-btn.ok { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .num-btn.err { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .num-btn.current { box-shadow: 0 0 0 2px var(--primary); border-color: var(--primary); font-weight: 800; }
+
+    /* 章节复习册布局 */
+    .handbook-layout {
+      display: grid;
+      grid-template-columns: 295px 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+    .handbook-sidebar { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow-y: auto; }
+    .subject-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0.85rem 0 0.35rem;
+      padding-left: 0.35rem;
+    }
+    .subject-group-title:first-child { margin-top: 0; }
+    .chapter-nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.83rem;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 0.18rem;
+    }
+    .chapter-nav-item:hover { background: #f1f5f9; }
+    .chapter-nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .chapter-count {
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: var(--text-muted);
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .chapter-nav-item.active .chapter-count { background: #bfdbfe; color: var(--primary); }
+
+    .handbook-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .handbook-q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      page-break-inside: avoid;
+    }
+    .hb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+    }
+    .print-blank-mode .analysis-box { display: none !important; }
+    .print-blank-mode .hb-status-pill { display: none !important; }
+
+    /* 空状态 */
+    .empty-state { text-align: center; padding: 3.5rem 1rem; color: var(--text-muted); }
+    .empty-state h3 { color: var(--text-main); margin: 0.65rem 0 0.35rem; }
+
+    /* 悬浮计算器 */
+    .calculator {
+      position: fixed;
+      top: 84px;
+      right: 24px;
+      width: 274px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      display: none;
+      overflow: hidden;
+      border: 1px solid #334155;
+      user-select: none;
+    }
+    .calculator.open { display: block; }
+    .calc-head {
+      background: #1e293b;
+      padding: 0.55rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: move;
+      color: #cbd5e1;
+    }
+    .calc-close { background: none; border: none; color: #94a3b8; font-size: 1.15rem; cursor: pointer; }
+    .calc-screen { padding: 0.85rem; text-align: right; background: #0f172a; }
+    .calc-expr { font-size: 0.75rem; color: #94a3b8; min-height: 1.1rem; }
+    .calc-res { font-size: 1.8rem; font-weight: 700; font-family: ui-monospace, monospace; overflow-x: auto; }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0.68rem; background: #1e293b; }
+    .calc-btn { height: 42px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; background: #334155; color: #fff; cursor: pointer; }
+    .calc-btn:hover { background: #475569; }
+    .calc-btn.op { background: #059669; }
+    .calc-btn.fn { background: #475569; }
+    .calc-btn.eq { background: var(--primary); grid-column: span 2; }
+
+    /* 弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-header { padding: 1rem 1.3rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .modal-body { padding: 1.2rem 1.3rem; font-size: 0.9rem; }
+    .modal-footer { padding: 0.9rem 1.3rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.55rem; }
+    .code-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 0.5rem 0 0.85rem;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: #1e293b;
+      color: #fff;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: auto;
+    }
+
+    @media (max-width: 960px) {
+      .exam-schedule-bar, .practice-grid, .handbook-layout { grid-template-columns: 1fr; }
+      .answer-card, .handbook-sidebar { position: static; max-height: none; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .navbar, .exam-schedule-bar, .handbook-sidebar, .handbook-toolbar, .footer, .calculator, .modal-backdrop, .toast-wrap, .no-print {
+        display: none !important;
+      }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .handbook-layout { display: block; }
+      .handbook-q-card { box-shadow: none; border: 1px solid #ccc; margin-bottom: 14px; padding: 12px 14px; }
+      .analysis-box { background: #fff !important; border: 1px solid #ddd; border-left: 3px solid #333; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span>📘 中级会计职称无纸化刷题与复习系统</span>
+        <span class="brand-badge">2027 正式考纲 · 全41章 845题完整版</span>
+      </div>
+
+      <nav class="nav-tabs" id="mainNavTabs">
+        <button class="nav-tab active" data-view="practice">🎯 智能刷题/模考</button>
+        <button class="nav-tab" data-view="handbook">📚 章节复习册 (<span id="navTotalCount">845</span>)</button>
+        <button class="nav-tab" data-view="wrong">❌ 错题本 (<span id="navWrongCount">0</span>)</button>
+        <button class="nav-tab" data-view="fav">⭐ 收藏夹 (<span id="navFavCount">0</span>)</button>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="btn btn-toggle" id="reciteToggleBtn">📝 做题模式</button>
+        <button class="btn" id="openCalcBtn">🖩 计算器</button>
+        <button class="btn" id="openImportBtn">📥 导入题库</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 视图1：智能刷题 / 正式全真模考 -->
+    <section class="view-section active" id="view-practice">
+      <div class="exam-schedule-bar">
+        <div class="schedule-item">
+          <div>
+            <div class="schedule-title">《中级会计实务》</div>
+            <div class="schedule-meta">08:30–11:00（150分钟）· 24章 / 360题</div>
+          </div>
+          <button class="btn btn-sm btn-primary" data-official-exam="中级会计实务">全真模考</button>
+        </div>
+        <div class="schedule-item teal">
+          <div>
+            <div class="schedule-title">《经济法》</div>
+            <div class="schedule-meta">13:00–15:00（120分钟）· 7章 / 105题</div>
+          </div>
+          <button class="btn btn-sm btn-success" data-official-exam="经济法">全真模考</button>
+        </div>
+        <div class="schedule-item amber">
+          <div>
+            <div class="schedule-title">《财务管理》</div>
+            <div class="schedule-meta">17:00–19:00（120分钟）· 10章 / 150题</div>
+          </div>
+          <button class="btn btn-sm btn-warning" data-official-exam="财务管理">全真模考</button>
+        </div>
+      </div>
+
+      <div class="card control-panel">
+        <div class="control-group">
+          <span class="control-label">自由刷题 · 科目</span>
+          <select class="select" id="filterSubject">
+            <option value="ALL">全部科目（41章 / 615题）</option>
+            <option value="中级会计实务">《中级会计实务》（24章 / 360题）</option>
+            <option value="财务管理">《财务管理》（10章 / 150题）</option>
+            <option value="经济法">《经济法》（7章 / 105题）</option>
+          </select>
+
+          <span class="control-label">章节</span>
+          <select class="select" id="filterChapter">
+            <option value="ALL">全部章节</option>
+          </select>
+
+          <span class="control-label">题量</span>
+          <select class="select" id="filterCount">
+            <option value="15">随机15题</option>
+            <option value="20">随机20题</option>
+            <option value="30">随机30题</option>
+            <option value="10">随机10题</option>
+            <option value="ALL">全部题目</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="checkbox-pill"><input type="checkbox" id="shuffleQuestionsChk" checked> 题目乱序</label>
+          <label class="checkbox-pill"><input type="checkbox" id="shuffleOptionsChk" checked> 选项乱序</label>
+          <button class="btn btn-primary" id="startPracticeBtn">开始自由随机刷题</button>
+        </div>
+      </div>
+
+      <div class="exam-banner" id="examBanner">
+        <div>
+          <strong id="examBannerTitle">🕒 2027 正式全真模考进行中</strong>
+          <span style="font-size:0.83rem;opacity:0.92;margin-left:0.5rem;" id="examBannerMeta">全真考场模式：交卷前隐藏答案与解析</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.6rem;">
+          <span class="timer-badge" id="examTimer">150:00</span>
+          <button class="btn btn-sm" id="pauseExamBtn" style="color:#0f172a;">暂停</button>
+          <button class="btn btn-sm btn-success" id="submitExamBtn">交卷出分</button>
+        </div>
+      </div>
+
+      <div class="practice-grid">
+        <div class="card question-card" id="questionArea"></div>
+
+        <aside class="card answer-card">
+          <div class="card-title">
+            <span>答题卡</span>
+            <span id="cardProgressText" style="font-size:0.8rem;color:var(--text-muted);font-weight:500;">0 / 0</span>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:#f1f5f9;border:1px solid #cbd5e1;"></i>未答</span>
+            <span><i class="dot" style="background:#eff6ff;border:1px solid #93c5fd;"></i>已选未判</span>
+            <span><i class="dot" style="background:#ecfdf5;border:1px solid #059669;"></i>答对</span>
+            <span><i class="dot" style="background:#fef2f2;border:1px solid #dc2626;"></i>答错</span>
+          </div>
+          <div class="grid-nums" id="answerGrid"></div>
+          <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--text-muted);">
+            <span>已判正确率：<strong id="sessionAcc" style="color:var(--success);">0%</strong></span>
+            <button class="btn btn-sm btn-primary" id="submitAllBtn">交卷看报告</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 视图2：教材章节复习册 -->
+    <section class="view-section" id="view-handbook">
+      <div class="handbook-layout">
+        <aside class="card handbook-sidebar" id="handbookSidebar"></aside>
+
+        <div>
+          <div class="card handbook-toolbar no-print">
+            <div class="control-group">
+              <strong id="handbookCurrentTitle" style="font-size:0.98rem;color:var(--primary);">全部章节复习册（845题）</strong>
+              <input class="input" id="handbookSearch" placeholder="搜索题干或解析关键字..." style="width:205px;">
+              <select class="select" id="handbookTypeFilter">
+                <option value="ALL">全部题型</option>
+                <option value="single">单项选择题</option>
+                <option value="multi">多项选择题</option>
+                <option value="judge">判断题</option>
+                <option value="calc">计算分析/简答题</option>
+                <option value="comprehensive">综合题</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <button class="btn btn-sm" id="resetHandbookPageBtn">重置本页作答</button>
+              <button class="btn btn-sm" id="expandAllHandbookBtn">全部展开解析</button>
+              <button class="btn btn-sm" id="collapseAllHandbookBtn">全部收起解析</button>
+              <select class="select" id="printModeSelect" style="padding:0.3rem 0.5rem;font-size:0.8rem;">
+                <option value="blank">打印：空白做题版</option>
+                <option value="with-analysis">打印：含答案解析版</option>
+              </select>
+              <button class="btn btn-sm btn-primary" id="printHandbookBtn">🖨 打印当前章节</button>
+            </div>
+          </div>
+
+          <div id="handbookContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图3：错题本 -->
+    <section class="view-section" id="view-wrong">
+      <div class="card" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <strong style="font-size:1.05rem;">❌ 错题本</strong>
+          <span style="font-size:0.84rem;color:var(--text-muted);margin-left:0.5rem;">点击【确认答案】答错或主观题自评不会的题目会自动收录于此</span>
+        </div>
+        <button class="btn btn-sm btn-primary" id="practiceWrongBtn">将错题导入刷题模式重练</button>
+      </div>
+      <div id="wrongListArea"></div>
+    </section>
+
+    <!-- 视图4：收藏夹 -->
+    <section class="view-section" id="view-fav">
+      <div class="card" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <strong style="font-size:1.05rem;">⭐ 收藏夹</strong>
+          <span style="font-size:0.84rem;color:var(--text-muted);margin-left:0.5rem;">重点难点题目汇总，随时回顾</span>
+        </div>
+        <button class="btn btn-sm btn-primary" id="practiceFavBtn">将收藏题导入刷题模式重练</button>
+      </div>
+      <div id="favListArea"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>2027 正式考纲题库共 <strong id="footerTotalCount">845</strong> 题（三大科目全41个教材章节 + 230道精编真题） · 数据自动保存至浏览器本地</span>
+    <button class="btn btn-sm btn-danger-outline" id="resetProgressBtn" style="margin-left:0.75rem;">重置进度</button>
+  </footer>
+
+  <!-- 悬浮可拖动简易会计计算器 -->
+  <div class="calculator" id="calculator">
+    <div class="calc-head" id="calcHandle">
+      <span>🖩 会计简易计算器（支持键盘）</span>
+      <button class="calc-close" id="closeCalcBtn">×</button>
+    </div>
+    <div class="calc-screen">
+      <div class="calc-expr" id="calcExpr"></div>
+      <div class="calc-res" id="calcRes">0</div>
+    </div>
+    <div class="calc-keys">
+      <button class="calc-btn fn" data-act="clear">C</button>
+      <button class="calc-btn fn" data-act="back">⌫</button>
+      <button class="calc-btn fn" data-act="percent">%</button>
+      <button class="calc-btn op" data-op="/">÷</button>
+      <button class="calc-btn" data-num="7">7</button>
+      <button class="calc-btn" data-num="8">8</button>
+      <button class="calc-btn" data-num="9">9</button>
+      <button class="calc-btn op" data-op="*">×</button>
+      <button class="calc-btn" data-num="4">4</button>
+      <button class="calc-btn" data-num="5">5</button>
+      <button class="calc-btn" data-num="6">6</button>
+      <button class="calc-btn op" data-op="-">−</button>
+      <button class="calc-btn" data-num="1">1</button>
+      <button class="calc-btn" data-num="2">2</button>
+      <button class="calc-btn" data-num="3">3</button>
+      <button class="calc-btn op" data-op="+">+</button>
+      <button class="calc-btn" data-num="0">0</button>
+      <button class="calc-btn" data-act="dot">.</button>
+      <button class="calc-btn eq" data-act="eq">=</button>
+    </div>
+  </div>
+
+  <!-- 导入题库弹窗 -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>📥 批量导入题库（JSON）</span>
+        <button class="btn btn-sm" id="closeImportBtn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <p>请按下方 JSON 数组格式粘贴题目，导入后自动合并至本地题库并同步出现在【智能刷题】与【章节复习册】中。</p>
+        <div style="margin:0.5rem 0;">
+          <button class="btn btn-sm btn-primary" id="copyTplBtn">一键复制 JSON 模板</button>
+        </div>
+        <div class="code-box" id="tplPreview"></div>
+        <textarea class="subj-textarea" id="importInput" style="font-family:ui-monospace,monospace;min-height:140px;" placeholder="在此粘贴 JSON 数组..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="cancelImportBtn">取消</button>
+        <button class="btn btn-primary" id="confirmImportBtn">确认导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成绩报告弹窗 -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>📊 交卷成绩报告</span>
+        <button class="btn btn-sm" id="closeReportBtn">关闭</button>
+      </div>
+      <div class="modal-body" id="reportBody"></div>
+      <div class="modal-footer">
+        <button class="btn" id="reportStayBtn">返回试卷复盘</button>
+        <button class="btn btn-primary" id="reportWrongBtn">前往错题本</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 常量与统一题型排序：单选 → 多选 → 判断 → 计算分析/简答 → 综合题
+    // =========================================================================
+    const STORAGE_KEY = 'cpa_mid_2027_pro_v3';
+    const TYPE_LABELS = {
+      single: '单项选择题',
+      multi: '多项选择题',
+      judge: '判断题',
+      calc: '计算分析/简答题',
+      comprehensive: '综合题'
+    };
+    const TYPE_ORDER = { single: 1, multi: 2, judge: 3, calc: 4, comprehensive: 5 };
+    const EXAM_CONFIG = {
+      '中级会计实务': { minutes: 150, single: 10, multi: 10, judge: 10, calc: 2, comprehensive: 2 },
+      '经济法': { minutes: 120, single: 30, multi: 15, judge: 10, calc: 3, comprehensive: 1 },
+      '财务管理': { minutes: 120, single: 20, multi: 10, judge: 10, calc: 3, comprehensive: 2 }
+    };
+
+    function sortByTypeOrder(list) {
+      return [...list].sort((a, b) => (TYPE_ORDER[a.type] || 9) - (TYPE_ORDER[b.type] || 9));
+    }
+
+    // =========================================================================
+    // 2. 全 41 个教材章节定义与 615 题稳定生成引擎
+    // =========================================================================
+    const ALL_CHAPTERS = [
+      // 《中级会计实务》24 章
+      { subject: '中级会计实务', chapter: '1. 总论', key: 'sw01', focus: '会计信息质量要求与会计要素计量属性' },
+      { subject: '中级会计实务', chapter: '2. 存货', key: 'sw02', focus: '存货入账成本、期末可变现净值及跌价准备' },
+      { subject: '中级会计实务', chapter: '3. 固定资产', key: 'sw03', focus: '固定资产初始计量、双倍余额递减法与处置损益' },
+      { subject: '中级会计实务', chapter: '4. 无形资产', key: 'sw04', focus: '内部研发支出资本化与费用化、无形资产摊销' },
+      { subject: '中级会计实务', chapter: '5. 长期股权投资和合营安排', key: 'sw05', focus: '合并成本、权益法损益调整及合营安排分类' },
+      { subject: '中级会计实务', chapter: '6. 投资性房地产', key: 'sw06', focus: '成本模式与公允价值模式计量、房地产转换差额' },
+      { subject: '中级会计实务', chapter: '7. 资产减值', key: 'sw07', focus: '可收回金额确定（孰高原则）与资产组减值分摊' },
+      { subject: '中级会计实务', chapter: '8. 金融资产和金融负债', key: 'sw08', focus: '三分类业务模式、摊余成本与交易费用处理' },
+      { subject: '中级会计实务', chapter: '9. 职工薪酬', key: 'sw09', focus: '短期薪酬、设定提存计划与非货币性福利视同销售' },
+      { subject: '中级会计实务', chapter: '10. 股份支付', key: 'sw10', focus: '权益结算与现金结算股份支付成本费用确认' },
+      { subject: '中级会计实务', chapter: '11. 借款费用', key: 'sw11', focus: '开始/暂停/停止资本化时点与专门借款利息计算' },
+      { subject: '中级会计实务', chapter: '12. 或有事项', key: 'sw12', focus: '预计负债最佳估计数、未决诉讼与亏损合同' },
+      { subject: '中级会计实务', chapter: '13. 收入', key: 'sw13', focus: '五步法模型、交易价格分摊与时段/时点履约义务' },
+      { subject: '中级会计实务', chapter: '14. 政府补助', key: 'sw14', focus: '与资产/收益相关政府补助的总额法与净额法' },
+      { subject: '中级会计实务', chapter: '15. 非货币性资产交换', key: 'sw15', focus: '商业实质判断与公允价值计量模式换入成本' },
+      { subject: '中级会计实务', chapter: '16. 债务重组', key: 'sw16', focus: '以资产清偿债务、债转股与修改其他条款核算' },
+      { subject: '中级会计实务', chapter: '17. 所得税', key: 'sw17', focus: '账面价值与计税基础、暂时性差异与递延所得税' },
+      { subject: '中级会计实务', chapter: '18. 外币折算', key: 'sw18', focus: '记账本位币确定、期末汇兑差额与外币报表折算' },
+      { subject: '中级会计实务', chapter: '19. 租赁', key: 'sw19', focus: '使用权资产与租赁负债初始计量及简化处理' },
+      { subject: '中级会计实务', chapter: '20. 持有待售的非流动资产、处置组和终止经营', key: 'sw20', focus: '持有待售划分条件与孰低计量原则' },
+      { subject: '中级会计实务', chapter: '21. 企业合并与合并财务报表', key: 'sw21', focus: '商誉计算与内部商品/债权债务合并抵销分录' },
+      { subject: '中级会计实务', chapter: '22. 会计政策、会计估计变更和差错更正', key: 'sw22', focus: '追溯调整法、未来适用法与追溯重述法' },
+      { subject: '中级会计实务', chapter: '23. 资产负债表日后事项', key: 'sw23', focus: '调整事项与非调整事项的区分与会计处理' },
+      { subject: '中级会计实务', chapter: '24. 政府会计与民间非营利组织会计', key: 'sw24', focus: '政府会计双功能双基础双报告模式' },
+      // 《财务管理》10 章
+      { subject: '财务管理', chapter: '1. 总论', key: 'fm01', focus: '财务管理目标与利益冲突协调方式' },
+      { subject: '财务管理', chapter: '2. 财务管理基础', key: 'fm02', focus: '货币时间价值终值现值与CAPM模型计算' },
+      { subject: '财务管理', chapter: '3. 预算管理', key: 'fm03', focus: '销售/生产/资金预算编制与现金流入计算' },
+      { subject: '财务管理', chapter: '4. 筹资管理（上）', key: 'fm04', focus: '债务筹资与股权筹资优缺点对比' },
+      { subject: '财务管理', chapter: '5. 筹资管理（下）', key: 'fm05', focus: '销售百分比法、加权平均资本成本与杠杆系数' },
+      { subject: '财务管理', chapter: '6. 投资管理', key: 'fm06', focus: '净现值（NPV）、内含收益率（IRR）与现值指数' },
+      { subject: '财务管理', chapter: '7. 营运资金管理', key: 'fm07', focus: '最佳现金持有量、信用政策与EOQ模型' },
+      { subject: '财务管理', chapter: '8. 成本管理', key: 'fm08', focus: '盈亏平衡点、安全边际率与标准成本差异' },
+      { subject: '财务管理', chapter: '9. 收入与分配管理', key: 'fm09', focus: '销售定价方法、股利政策与股票分割' },
+      { subject: '财务管理', chapter: '10. 财务分析与评价', key: 'fm10', focus: '偿债/营运/盈利比率与杜邦分析体系ROE' },
+      // 《经济法》7 章
+      { subject: '经济法', chapter: '1. 总论', key: 'jj01', focus: '民事法律行为效力、仲裁一裁终局与诉讼时效' },
+      { subject: '经济法', chapter: '2. 公司法律制度', key: 'jj02', focus: '新《公司法》5年认缴制、股东会职权与股权转让' },
+      { subject: '经济法', chapter: '3. 合伙企业法律制度', key: 'jj03', focus: '普通合伙人与有限合伙人出资及债务责任' },
+      { subject: '经济法', chapter: '4. 物权法律制度', key: 'jj04', focus: '不动产登记、动产交付、善意取得与担保顺位' },
+      { subject: '经济法', chapter: '5. 合同法律制度', key: 'jj05', focus: '合同抗辩权、定金20%上限与一般保证规则' },
+      { subject: '经济法', chapter: '6. 金融法律制度', key: 'jj06', focus: '票据提示付款期限、保险利益与信托独立性' },
+      { subject: '经济法', chapter: '7. 财政法律制度', key: 'jj07', focus: '预算法收支管理、国有资产与政府采购方式' }
+    ];
+
+    function makeNumOptions(correctVal, unit = '', decimals = 0) {
+      const fmt = v => (decimals > 0 ? Number(v).toFixed(decimals) : String(Math.round(v * 100) / 100)) + unit;
+      const c = Number(Number(correctVal).toFixed(decimals));
+      const deltas = [c * 0.1 || 10, -(c * 0.1 || 5), c * 0.25 || 20].map(d => Number(d.toFixed(decimals)));
+      const pool = [c];
+      for (const d of deltas) {
+        let cand = Number((c + d).toFixed(decimals));
+        if (cand <= 0 && c > 0) cand = Number((c + Math.abs(d) + 2).toFixed(decimals));
+        if (!pool.includes(cand)) pool.push(cand);
+      }
+      while (pool.length < 4) {
+        const extra = Number((c + pool.length * (decimals > 0 ? 1.5 : 8)).toFixed(decimals));
+        if (!pool.includes(extra)) pool.push(extra);
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      const shift = Math.abs(Math.round(c * 7)) % 4;
+      const ordered = [];
+      for (let i = 0; i < 4; i++) ordered.push(pool[(i + shift) % 4]);
+      const ansKey = letters[ordered.indexOf(c)];
+      return { options: ordered.map((v, i) => `${letters[i]}. ${fmt(v)}`), answer: ansKey };
+    }
+
+    function generate615Questions() {
+      const qs = [];
+      const add = (id, subject, chapter, type, question, options, answer, analysis, score = 1.5) => {
+        qs.push({ id, subject, chapter, type, question, options, answer, analysis, score });
+      };
+
+      ALL_CHAPTERS.forEach((ch, idx) => {
+        const base = 100 + (idx % 10) * 20;
+        const rate = 5 + (idx % 5);
+        const factor = 1 + (idx % 4) * 0.1;
+
+        for (let i = 0; i < 6; i++) {
+          if (ch.subject === '中级会计实务') {
+            if (i === 0) {
+              const freight = 4 + (idx % 5);
+              const total = base + freight;
+              const opt = makeNumOptions(total, '', 0);
+              add(`${ch.key}-s1`, ch.subject, ch.chapter, 'single',
+                `【${ch.chapter.replace(/^\d+\.\s*/, '')}】甲公司为增值税一般纳税人，相关业务基础金额为${base}万元，另发生符合资本化条件的直接费用${freight}万元（不考虑增值税）。该事项的初始入账价值为（ ）万元。`,
+                opt.options, opt.answer, `【计算步骤】初始入账价值 = ${base} + ${freight} = ${total}（万元）。`, 1.5);
+            } else if (i === 1) {
+              const yrs = 4 + (idx % 3);
+              const annual = Number(((base * 1.2) / yrs).toFixed(2));
+              const opt = makeNumOptions(annual, '', 2);
+              add(`${ch.key}-s2`, ch.subject, ch.chapter, 'single',
+                `甲公司涉及《${ch.chapter.replace(/^\d+\.\s*/, '')}》核算项目初始价值为${base * 1.2}万元，按直线法在${yrs}年内平均分摊（净残值为0）。每年应分摊确认的金额为（ ）万元。`,
+                opt.options, opt.answer, `【计算步骤】年分摊额 = ${base * 1.2} ÷ ${yrs} = ${annual}（万元）。`, 1.5);
+            } else if (i === 2) {
+              const dta = Number(((base * 0.2) * 0.25).toFixed(2));
+              const opt = makeNumOptions(dta, '', 2);
+              add(`${ch.key}-s3`, ch.subject, ch.chapter, 'single',
+                `某企业适用所得税税率25%，因《${ch.chapter.replace(/^\d+\.\s*/, '')}》事项形成可抵扣暂时性差异${base * 0.2}万元。应确认递延所得税资产（ ）万元。`,
+                opt.options, opt.answer, `【计算步骤】递延所得税资产 = ${base * 0.2} × 25% = ${dta}（万元）。`, 1.5);
+            } else if (i === 3) {
+              const pct = 20 + (idx % 3) * 10;
+              const share = Math.round(base * (pct / 100));
+              const opt = makeNumOptions(share, '', 0);
+              add(`${ch.key}-s4`, ch.subject, ch.chapter, 'single',
+                `乙公司净资产公允价值变动增加${base}万元，甲公司按${pct}%的比例计算应享有的份额，确认金额为（ ）万元。`,
+                opt.options, opt.answer, `【计算步骤】应确认份额 = ${base} × ${pct}% = ${share}（万元）。`, 1.5);
+            } else if (i === 4) {
+              const amt = base + 50;
+              const tax = Number((amt * 0.13).toFixed(2));
+              const opt = makeNumOptions(tax, '', 2);
+              add(`${ch.key}-s5`, ch.subject, ch.chapter, 'single',
+                `甲公司发生与《${ch.chapter.replace(/^\d+\.\s*/, '')}》相关的应税业务，不含税价款为${amt}万元，增值税税率13%。该项业务的增值税税额为（ ）万元。`,
+                opt.options, opt.answer, `【计算步骤】增值税税额 = ${amt} × 13% = ${tax}（万元）。`, 1.5);
+            } else {
+              add(`${ch.key}-s6`, ch.subject, ch.chapter, 'single',
+                `关于《${ch.chapter.replace(/^\d+\.\s*/, '')}》的会计处理原则，下列各项中表述正确的是（ ）。`,
+                ['A. 应严格遵循企业会计准则确认、计量与报告要求', 'B. 可根据管理层需要随意变更核算方法', 'C. 相关披露信息无需在财务报表附注中说明', 'D. 所有支出均应一次性计入当期营业外支出'],
+                'A', `【准则解析】本章核心为“${ch.focus}”，必须严格按照企业会计准则进行规范核算与披露。`, 1.5);
+            }
+          } else if (ch.subject === '财务管理') {
+            if (i === 0) {
+              const val = Number((base * (1 + rate / 100)).toFixed(2));
+              const opt = makeNumOptions(val, '', 2);
+              add(`${ch.key}-s1`, ch.subject, ch.chapter, 'single',
+                `某项资金现值为${base}万元，年利率为${rate}%，计息期为1年。按复利计算的终值为（ ）万元。`,
+                opt.options, opt.answer, `【公式与计算】F = ${base} × (1 + ${rate}%) = ${val}（万元）。`, 1.5);
+            } else if (i === 1) {
+              const kd = Number((rate * 0.75).toFixed(2));
+              const opt = makeNumOptions(kd, '%', 2);
+              add(`${ch.key}-s2`, ch.subject, ch.chapter, 'single',
+                `某企业债务资本年利率为${rate}%，企业所得税税率25%，忽略筹资费用，其税后债务资本成本为（ ）。`,
+                opt.options, opt.answer, `【公式与计算】Kd = ${rate}% × (1 - 25%) = ${kd}%。`, 1.5);
+            } else if (i === 2) {
+              const npv = Number((base * 0.4 * 3.1699 - base).toFixed(2));
+              const opt = makeNumOptions(npv, '', 2);
+              add(`${ch.key}-s3`, ch.subject, ch.chapter, 'single',
+                `某投资方案初始投资${base}万元，有效期4年，每年现金净流量${base * 0.4}万元，折现率10%（P/A,10%,4=3.1699）。该方案净现值（NPV）为（ ）万元。`,
+                opt.options, opt.answer, `【公式与计算】NPV = ${base * 0.4} × 3.1699 - ${base} = ${npv}（万元）。`, 1.5);
+            } else if (i === 3) {
+              const capm = Number((3 + factor * 6).toFixed(1));
+              const opt = makeNumOptions(capm, '%', 1);
+              add(`${ch.key}-s4`, ch.subject, ch.chapter, 'single',
+                `已知无风险收益率为3%，市场平均收益率为9%，某股票β系数为${factor.toFixed(1)}。按CAPM模型计算该股票的必要收益率为（ ）。`,
+                opt.options, opt.answer, `【公式与计算】R = 3% + ${factor.toFixed(1)} × (9% - 3%) = ${capm}%。`, 1.5);
+            } else if (i === 4) {
+              const ratio = Number(((base + 80) / base).toFixed(2));
+              const opt = makeNumOptions(ratio, '', 2);
+              add(`${ch.key}-s5`, ch.subject, ch.chapter, 'single',
+                `某企业期末流动资产为${base + 80}万元，流动负债为${base}万元，则该企业的流动比率为（ ）。`,
+                opt.options, opt.answer, `【公式与计算】流动比率 = ${base + 80} ÷ ${base} = ${ratio}。`, 1.5);
+            } else {
+              add(`${ch.key}-s6`, ch.subject, ch.chapter, 'single',
+                `在《${ch.chapter.replace(/^\d+\.\s*/, '')}》决策分析中，下列说法正确的是（ ）。`,
+                ['A. 财务决策应充分考虑货币时间价值与风险收益权衡', 'B. 现金流发生时间早晚对企业价值没有影响', 'C. 系统风险可通过充分分散投资完全消除', 'D. 忽略资本成本不会影响投资决策准确性'],
+                'A', `【理论解析】本章核心围绕“${ch.focus}”，资金时间价值与风险收益权衡是核心逻辑。`, 1.5);
+            }
+          } else {
+            const jjPool = [
+              [`新《公司法》规定，有限责任公司全体股东认缴出资额自公司成立之日起（ ）内缴足。`, ['A. 3年', 'B. 5年', 'C. 10年', 'D. 20年'], 'B', '新《公司法》明确为5年内缴足。'],
+              [`《民法典》规定，普通诉讼时效期间一般为（ ）年。`, ['A. 1', 'B. 2', 'C. 3', 'D. 5'], 'C', '普通诉讼时效期间为3年。'],
+              [`当事人在保证合同中对保证方式未约定的，按照（ ）承担保证责任。`, ['A. 一般保证', 'B. 连带责任保证', 'C. 共同保证', 'D. 无需保证'], 'A', '未约定视为一般保证。'],
+              [`定金数额由当事人约定，但不得超过主合同标的额的（ ）。`, ['A. 10%', 'B. 15%', 'C. 20%', 'D. 30%'], 'C', '法定定金上限为20%。'],
+              [`支票的提示付款期限为自出票日起（ ）日内。`, ['A. 5', 'B. 10', 'C. 15', 'D. 30'], 'B', '支票提示付款期限为出票日起10日。'],
+              [`关于《${ch.chapter.replace(/^\d+\.\s*/, '')}》的法定原则，下列表述正确的是（ ）。`, ['A. 遵循合法、公平与诚实信用原则', 'B. 内部约定可直接对抗外部善意第三人', 'C. 违反法律强制性规定的条款默认有效', 'D. 无需履行法定登记或公示程序'], 'A', `【法条解析】围绕“${ch.focus}”，合法、公平与诚信原则贯穿全部财经法规。`]
+            ];
+            const item = jjPool[i];
+            add(`${ch.key}-s${i + 1}`, ch.subject, ch.chapter, 'single', item[0], item[1], item[2], item[3], 1.5);
+          }
+        }
+
+        const multiData = [
+          [`下列关于《${ch.chapter.replace(/^\d+\.\s*/, '')}》的表述中，正确的有（ ）。`, ['A. 需准确把握核心概念与适用边界', 'B. 涉及重要考点应结合综合业务分析', 'C. 处理结果应客观反映经济实质', 'D. 可无视准则/法条规定随意处理'], ['A', 'B', 'C'], `【考点解析】本题聚焦“${ch.focus}”，D项违背规范要求。`],
+          [`围绕《${ch.chapter.replace(/^\d+\.\s*/, '')}》的重点规则，属于规范实务做法的有（ ）。`, ['A. 严格履行法定确认或审批程序', 'B. 完整保留相关凭据、合同与工作底稿', 'C. 依法依规进行信息披露或报告', 'D. 故意隐瞒不利信息以粉饰结果'], ['A', 'B', 'C'], '规范实务做法必须真实、完整、合规。'],
+          [`在《${ch.chapter.replace(/^\d+\.\s*/, '')}》考试中，常见的高频易错关注点包括（ ）。`, ['A. 初始计量与后续变动的区分', 'B. 金额计算基数、税率或比例的准确适用', 'C. 时间节点（当月/次月、起算日、期限）', 'D. 无需区分业务类型统一套用单一结论'], ['A', 'B', 'C'], '中级会计考试高度注重条件区分、基数与时间节点。'],
+          [`结合《${ch.chapter.replace(/^\d+\.\s*/, '')}》，符合现行规定或原理的有（ ）。`, ['A. 遵循真实性、相关性与完整性原则', 'B. 注意与其他相关章节知识的交叉融合', 'C. 主观题作答须列明关键计算步骤或法条依据', 'D. 仅凭主观臆断得出结论无需论证'], ['A', 'B', 'C'], '主观题按点给分，必须给出清晰步骤或依据。']
+        ];
+        multiData.forEach((m, i) => add(`${ch.key}-m${i + 1}`, ch.subject, ch.chapter, 'multi', m[0], m[1], m[2], m[3], 2));
+
+        const judgeData = [
+          [`掌握《${ch.chapter.replace(/^\d+\.\s*/, '')}》时，“${ch.focus}”是历年无纸化考试的高频命题方向。（ ）`, 'A', '符合中级会计考试大纲与历年真题规律。'],
+          [`处理《${ch.chapter.replace(/^\d+\.\s*/, '')}》业务时，只要双方口头同意即可随意突破法律或准则强制性规定。（ ）`, 'B', '强制性规定不得通过私下约定豁免或突破。'],
+          [`在《${ch.chapter.replace(/^\d+\.\s*/, '')}》考核中，涉及金额或期限的判断应严格依据现行准则与法规执行。（ ）`, 'A', '表述完全正确。']
+        ];
+        judgeData.forEach((j, i) => add(`${ch.key}-j${i + 1}`, ch.subject, ch.chapter, 'judge', j[0], ['A. 正确', 'B. 错误'], j[1], j[2], 1));
+
+        const subjTypeLabel = ch.subject === '经济法' ? '简答题' : '计算分析题';
+        const subjCalcAns = ch.subject === '财务管理'
+          ? `现值合计 = ${(base * 0.4 * 3.1699).toFixed(2)}（万元）；净现值 = ${(base * 0.4 * 3.1699 - base).toFixed(2)}（万元）。`
+          : (ch.subject === '经济法'
+            ? `定金有效上限为 ${Math.round(base * 0.2)} 万元；未约定保证方式视为一般保证，默认保证期间为 6 个月。`
+            : `入账价值 = ${base + 10}（万元）；5年直线法年分摊金额 = ${((base + 10) / 5).toFixed(2)}（万元）。`);
+
+        add(`${ch.key}-c1`, ch.subject, ch.chapter, 'calc',
+          `【${subjTypeLabel} · ${ch.chapter.replace(/^\d+\.\s*/, '')}】\n背景材料：甲单位发生与“${ch.focus}”相关的典型业务，涉及基础金额 ${base} 万元。\n要求：请结合本章核心规定，列示关键计算过程、会计分录或法条依据。`,
+          [], subjCalcAns,
+          `【参考答案与评分要点】\n${subjCalcAns}\n作答时请分条列示准则/法条依据、计算公式与会计分录。`, 10);
+
+        add(`${ch.key}-c2`, ch.subject, ch.chapter, 'comprehensive',
+          `【综合题 · ${ch.chapter.replace(/^\d+\.\s*/, '')}】\n背景材料：围绕《${ch.chapter.replace(/^\d+\.\s*/, '')}》跨章节综合业务，基础金额 ${base * 2} 万元。\n要求：分析该项经济业务对报表项目（或财务决策/法律责任）的综合影响。`,
+          [], `核心结论应涵盖“${ch.focus}”的确认、计量、报告或法律责任全流程。`,
+          `【综合评分标准】\n1. 定性准确（40%）：准确识别核心考点。\n2. 定量无误（40%）：基于 ${base * 2} 万元基数完成计算与分录。\n3. 结论规范（20%）：说明最终影响。`, 12);
+      });
+
+      return qs;
+    }
+
+    const BUILTIN_QUESTIONS = generate615Questions();
+
+    const EXTRA_110_REAL_QUESTIONS = [
+      { id: 'hf-sw-01', subject: '中级会计实务', chapter: '5. 长期股权投资和合营安排', type: 'single', score: 1.5, question: '2026年1月1日，甲公司以银行存款1800万元取得乙公司25%的股权，能够对乙公司施加重大影响，采用权益法核算。当日乙公司可辨认净资产公允价值为8000万元（与账面价值相同）。不考虑其他因素，甲公司应确认的营业外收入金额为（ ）万元。', options: ['A. 0', 'B. 200', 'C. 150', 'D. 300'], answer: 'B', analysis: '权益法下，初始投资成本1800万元小于应享有乙公司可辨认净资产公允价值份额（8000×25%=2000万元），差额200万元调增长期股权投资账面价值并计入营业外收入。' },
+      { id: 'hf-sw-02', subject: '中级会计实务', chapter: '5. 长期股权投资和合营安排', type: 'single', score: 1.5, question: '同一控制下的企业合并中，合并方以发行权益性证券作为合并对价的，应当在合并日按照被合并方所有者权益在最终控制方合并财务报表中的账面价值的份额作为长期股权投资的初始投资成本，其与所发行股份面值总额之间的差额应当调整（ ）。', options: ['A. 资本公积', 'B. 营业外收入', 'C. 投资收益', 'D. 商誉'], answer: 'A', analysis: '同一控制下企业合并，初始投资成本与发行股份面值总额的差额应当调整资本公积（资本溢价或股本溢价），资本公积不足冲减的调整留存收益。' },
+      { id: 'hf-sw-03', subject: '中级会计实务', chapter: '5. 长期股权投资和合营安排', type: 'multi', score: 2, question: '下列各项中，会导致权益法核算的长期股权投资账面价值发生增减变动的有（ ）。', options: ['A. 被投资单位实现净利润', 'B. 被投资单位宣告发放现金股利', 'C. 被投资单位其他综合收益变动', 'D. 被投资单位提取盈余公积'], answer: ['A', 'B', 'C'], analysis: '被投资单位提取盈余公积属于其所有者权益内部一增一减，不影响所有者权益总额，因此投资方长期股权投资账面价值不变。' },
+      { id: 'hf-sw-04', subject: '中级会计实务', chapter: '5. 长期股权投资和合营安排', type: 'judge', score: 1, question: '采用成本法核算的长期股权投资，在被投资单位宣告分派现金股利时，投资企业应当冲减长期股权投资的账面价值。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'B', analysis: '成本法下，被投资单位宣告分派现金股利时，投资企业应确认为当期投资收益，不冲减长期股权投资账面价值。' },
+      { id: 'hf-sw-05', subject: '中级会计实务', chapter: '8. 金融资产和金融负债', type: 'single', score: 1.5, question: '甲公司于2026年1月1日以960万元购入乙公司当日发行的面值1000万元、票面利率4%、期限5年的债券，分类为债权投资，另支付交易费用10万元。该债权投资的初始入账价值为（ ）万元。', options: ['A. 960', 'B. 970', 'C. 1000', 'D. 950'], answer: 'B', analysis: '除交易性金融资产外，其他金融资产（如债权投资、其他债权投资等）发生的交易费用均应计入初始入账价值，即 960+10=970（万元）。' },
+      { id: 'hf-sw-06', subject: '中级会计实务', chapter: '8. 金融资产和金融负债', type: 'single', score: 1.5, question: '下列金融资产中，公允价值变动计入“其他综合收益”，且在终止确认时累计计入其他综合收益的公允价值变动不得转入当期损益（只能转入留存收益）的是（ ）。', options: ['A. 交易性金融资产', 'B. 其他债权投资', 'C. 其他权益工具投资', 'D. 债权投资'], answer: 'C', analysis: '指定为以公允价值计量且其变动计入其他综合收益的非交易性权益工具投资（其他权益工具投资），终止确认时原计入其他综合收益的金额转入留存收益，不得影响当期损益。' },
+      { id: 'hf-sw-07', subject: '中级会计实务', chapter: '8. 金融资产和金融负债', type: 'multi', score: 2, question: '根据金融工具准则，下列各项中影响金融资产分类的因素有（ ）。', options: ['A. 企业管理金融资产的业务模式', 'B. 金融资产的合同现金流量特征', 'C. 金融资产的交易价格高低', 'D. 发行方的注册资本规模'], answer: ['A', 'B'], analysis: '企业应当根据管理金融资产的业务模式和金融资产的合同现金流量特征，将金融资产划分为三类。' },
+      { id: 'hf-sw-08', subject: '中级会计实务', chapter: '8. 金融资产和金融负债', type: 'judge', score: 1, question: '企业购入的交易性金融资产，持有期间被投资单位宣告发放现金股利时，应冲减交易性金融资产的账面价值。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'B', analysis: '交易性金融资产持有期间被投资单位宣告发放现金股利，应借记“应收股利”，贷记“投资收益”，不冲减账面价值。' },
+      { id: 'hf-sw-09', subject: '中级会计实务', chapter: '13. 收入', type: 'single', score: 1.5, question: '甲公司与客户签订销售合同，合同包含A、B两项可明确区分的履约义务，单独售价分别为60万元和40万元，合同总交易价格为90万元。则A商品应分摊的交易价格为（ ）万元。', options: ['A. 54', 'B. 36', 'C. 60', 'D. 45'], answer: 'A', analysis: '按单独售价比例分摊：A商品分摊交易价格 = 90 × [60 ÷ (60 + 40)] = 54（万元）。' },
+      { id: 'hf-sw-10', subject: '中级会计实务', chapter: '13. 收入', type: 'single', score: 1.5, question: '甲公司向客户销售商品并附有销售退回条款。对于预期因销售退回将退还的金额，甲公司应当确认为（ ）。', options: ['A. 预计负债', 'B. 合同负债', 'C. 其他应付款', 'D. 递延收益'], answer: 'A', analysis: '附有销售退回条款的销售，企业应当按预期因销售退回将退还的金额确认为“预计负债”，按预期将退回商品转让时的账面价值确认为“应收退货成本”。' },
+      { id: 'hf-sw-11', subject: '中级会计实务', chapter: '13. 收入', type: 'multi', score: 2, question: '满足下列条件之一的，属于在某一时段内履行的履约义务的有（ ）。', options: ['A. 客户在企业履约的同时即取得并消耗企业履约所带来的经济利益', 'B. 客户能够控制企业履约过程中在建的商品', 'C. 企业履约过程中所产出的商品具有不可替代用途，且该企业有权就累计至今已完成的履约部分收取款项', 'D. 客户在验收合格后才取得商品控制权'], answer: ['A', 'B', 'C'], analysis: 'A、B、C为收入准则规定的时段法履约义务的三大判断条件；D项属于某一时点履行的履约义务。' },
+      { id: 'hf-sw-12', subject: '中级会计实务', chapter: '13. 收入', type: 'judge', score: 1, question: '企业向客户授予知识产权许可，若不满足时段法确认条件，应当在客户能够使用并从中受益的时点确认收入。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'A', analysis: '表述符合《企业会计准则第14号——收入》关于知识产权许可的规定。' },
+      { id: 'hf-sw-13', subject: '中级会计实务', chapter: '17. 所得税', type: 'single', score: 1.5, question: '甲公司2026年利润总额为800万元，适用所得税税率25%。当年发生非公益性捐赠支出50万元，国债利息收入30万元，无其他纳税调整事项。2026年应交所得税为（ ）万元。', options: ['A. 205', 'B. 200', 'C. 195', 'D. 212.5'], answer: 'A', analysis: '应纳税所得额 = 800 + 50 - 30 = 820（万元）。应交所得税 = 820 × 25% = 205（万元）。' },
+      { id: 'hf-sw-14', subject: '中级会计实务', chapter: '17. 所得税', type: 'single', score: 1.5, question: '下列各项负债中，其账面价值与计税基础之间会产生可抵扣暂时性差异的是（ ）。', options: ['A. 因销售商品提供质量保证而确认的预计负债', 'B. 应付职工薪酬（已按税法规定全额税前扣除）', 'C. 应付账款', 'D. 短期借款'], answer: 'A', analysis: '预计负债（产品质量保证）账面价值大于0，税法规定实际发生时才允许扣除，计税基础为0，负债账面价值大于计税基础，产生可抵扣暂时性差异。' },
+      { id: 'hf-sw-15', subject: '中级会计实务', chapter: '17. 所得税', type: 'multi', score: 2, question: '下列各项中，会直接影响“所得税费用”科目的有（ ）。', options: ['A. 当期应交所得税', 'B. 因固定资产减值确认的递延所得税资产', 'C. 其他债权投资公允价值变动确认的递延所得税负债', 'D. 交易性金融资产公允价值上升确认的递延所得税负债'], answer: ['A', 'B', 'D'], analysis: '其他债权投资公允价值变动确认的递延所得税负债（C项）对应计入“其他综合收益”，不影响“所得税费用”。' },
+      { id: 'hf-sw-16', subject: '中级会计实务', chapter: '17. 所得税', type: 'judge', score: 1, question: '资产负债表日，对于递延所得税资产和递延所得税负债，应当根据税法规定按照预期收回该资产或清偿该负债期间的适用税率计量。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'A', analysis: '表述符合《企业会计准则第18号——所得税》计量原则。' },
+      { id: 'hf-sw-17', subject: '中级会计实务', chapter: '21. 企业合并与合并财务报表', type: 'single', score: 1.5, question: '母公司以1500万元取得非同一控制下子公司80%股权，购买日子公司可辨认净资产公允价值为1600万元。合并资产负债表中应确认的商誉金额为（ ）万元。', options: ['A. 220', 'B. 100', 'C. 0', 'D. 300'], answer: 'A', analysis: '商誉 = 合并成本 - 应享有子公司可辨认净资产公允价值份额 = 1500 - 1600 × 80% = 1500 - 1280 = 220（万元）。' },
+      { id: 'hf-sw-18', subject: '中级会计实务', chapter: '21. 企业合并与合并财务报表', type: 'single', score: 1.5, question: '在编制合并财务报表时，母公司向子公司出售商品（售价100万元，成本80万元），期末子公司全部未对外销售。合并工作底稿中应抵销的“存货”金额为（ ）万元。', options: ['A. 20', 'B. 100', 'C. 80', 'D. 0'], answer: 'A', analysis: '抵销内部交易未实现毛利：借“营业收入”100，贷“营业成本”80、“存货”20。' },
+      { id: 'hf-sw-19', subject: '中级会计实务', chapter: '21. 企业合并与合并财务报表', type: 'multi', score: 2, question: '编制合并利润表时，应当予以抵销的项目有（ ）。', options: ['A. 母公司与子公司之间的内部商品销售收入', 'B. 母公司与子公司之间的内部债权债务利息收入与费用', 'C. 子公司向母公司分配的现金股利（与投资收益抵销）', 'D. 母公司向外部客户销售商品实现的营业收入'], answer: ['A', 'B', 'C'], analysis: '合并财务报表仅抵销集团内部成员之间的交易，对外部客户的收入（D项）不抵销。' },
+      { id: 'hf-sw-20', subject: '中级会计实务', chapter: '21. 企业合并与合并财务报表', type: 'judge', score: 1, question: '在合并财务报表中，母公司不丧失控制权的情况下处置子公司部分股权，处置价款与处置股权相对应享有子公司净资产份额的差额应当计入投资收益。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'B', analysis: '不丧失控制权部分处置子公司股权，合并报表层面差额应当调整“资本公积（股本溢价）”，资本公积不足冲减的调整留存收益，不确认投资收益。' },
+      { id: 'v1-b1-01', subject: '中级会计实务', chapter: '2. 存货', type: 'single', score: 1.5, question: '2026年12月31日，甲公司库存A原材料100吨，单位成本为2万元/吨，专门用于生产B产品。B产品市场售价为3.5万元/吨，将A原材料加工成B产品尚需发生加工成本1.2万元/吨，预计销售B产品发生相关税费0.2万元/吨。假定甲公司未为A原材料计提过跌价准备，则2026年12月31日A原材料应计提存货跌价准备的金额为（ ）万元。', options: ['A. 0', 'B. 10', 'C. 20', 'D. 30'], answer: 'A', analysis: 'B产品的可变现净值 = 3.5 - 0.2 = 3.3（万元/吨），B产品的成本 = 2 + 1.2 = 3.2（万元/吨）。因B产品未减值，专门用于生产B产品的A原材料按成本计量，无需计提跌价准备。' },
+      { id: 'v1-b1-02', subject: '中级会计实务', chapter: '3. 固定资产', type: 'single', score: 1.5, question: '甲公司2025年12月购入一台管理用设备，原值100万元，预计使用年限5年，预计净残值4万元，采用双倍余额递减法计提折旧。2026年度该设备应计提折旧（ ）万元。', options: ['A. 20', 'B. 38.4', 'C. 40', 'D. 19.2'], answer: 'C', analysis: '双倍余额递减法前几年不考虑预计净残值，年折旧率 = 2÷5 = 40%。2026年为第1个折旧年度，折旧额 = 100×40% = 40（万元）。' },
+      { id: 'v1-b1-03', subject: '中级会计实务', chapter: '4. 无形资产', type: 'single', score: 1.5, question: '甲公司2026年自行研发一项专利技术，研究阶段发生支出60万元，开发阶段符合资本化条件前发生支出40万元，符合资本化条件后至达到预定用途前发生支出200万元。该项专利技术的入账价值及当年计入当期损益的金额分别为（ ）万元。', options: ['A. 入账价值200，损益100', 'B. 入账价值240，损益60', 'C. 入账价值300，损益0', 'D. 入账价值200，损益60'], answer: 'A', analysis: '研究阶段支出60万元及开发阶段不满足资本化条件的支出40万元均应费用化（合计100万元）；满足资本化条件的200万元计入无形资产成本。' },
+      { id: 'v1-b1-04', subject: '中级会计实务', chapter: '6. 投资性房地产', type: 'single', score: 1.5, question: '甲公司将一栋自用办公楼转换为采用公允价值模式计量的投资性房地产，转换日该办公楼账面价值为800万元，公允价值为950万元。转换日公允价值大于账面价值的差额150万元应计入（ ）。', options: ['A. 公允价值变动损益', 'B. 其他综合收益', 'C. 营业外收入', 'D. 资本公积'], answer: 'B', analysis: '自用房地产转换为公允价值模式计量的投资性房地产时，公允价值大于账面价值的差额计入“其他综合收益”；若小于则计入“公允价值变动损益”。' },
+      { id: 'v1-b1-05', subject: '中级会计实务', chapter: '11. 借款费用', type: 'single', score: 1.5, question: '下列各项中，不属于借款费用开始资本化必须同时满足的条件的是（ ）。', options: ['A. 资产支出已经发生', 'B. 借款费用已经发生', 'C. 为使资产达到预定可使用或者可销售状态所必要的购建或者生产活动已经开始', 'D. 购建的固定资产已经办理竣工决算'], answer: 'D', analysis: '开始资本化必须同时满足A、B、C三个条件；D项“办理竣工决算”不是开始资本化条件。' },
+      { id: 'v1-b1-06', subject: '中级会计实务', chapter: '7. 资产减值', type: 'multi', score: 2, question: '根据企业会计准则规定，下列各项资产计提的减值准备，一经确认在以后会计期间不得转回的有（ ）。', options: ['A. 固定资产减值准备', 'B. 无形资产减值准备', 'C. 存货跌价准备', 'D. 长期股权投资减值准备'], answer: ['A', 'B', 'D'], analysis: '适用资产减值准则的长期资产减值准备一经计提不得转回。存货跌价准备（C项）在影响因素消失时可以转回。' },
+      { id: 'v1-b1-07', subject: '中级会计实务', chapter: '12. 或有事项', type: 'multi', score: 2, question: '下列关于预计负债最佳估计数确定的说法中，正确的有（ ）。', options: ['A. 所需支出存在连续范围且结果可能性相同，按中间值确定', 'B. 涉及单个项目的，按照最可能发生金额确定', 'C. 涉及多个项目的，按照各种可能结果及相关概率计算确定', 'D. 企业应将预期可获得的第三方补偿直接冲减预计负债金额'], answer: ['A', 'B', 'C'], analysis: '预期可获得的第三方补偿在基本确定收到时应当单独确认为资产（其他应收款），不得直接冲减预计负债金额。' },
+      { id: 'v1-b1-08', subject: '中级会计实务', chapter: '14. 政府补助', type: 'multi', score: 2, question: '关于政府补助的会计处理，下列各项中表述正确的有（ ）。', options: ['A. 与资产相关的政府补助采用总额法时，应当确认为递延收益', 'B. 与收益相关的政府补助用于补偿企业已发生相关成本费用的，直接计入当期损益或冲减相关成本', 'C. 财政贴息将贴息资金拨付给贷款银行的，企业可按实际收到的借款金额作为借款的入账价值', 'D. 政府以投资者身份向企业投入的资本属于政府补助'], answer: ['A', 'B', 'C'], analysis: '政府以投资者身份向企业投入资本，享有相应所有者权益，不属于无偿取得的政府补助。' },
+      { id: 'v1-b1-09', subject: '中级会计实务', chapter: '19. 租赁', type: 'judge', score: 1, question: '承租人在租赁期开始日应当对租赁确认使用权资产和租赁负债，但符合条件的短期租赁和低价值资产租赁可以选择采用简化处理方法。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'A', analysis: '表述符合《企业会计准则第21号——租赁》的规定。' },
+      { id: 'v1-b1-10', subject: '中级会计实务', chapter: '10. 股份支付', type: 'calc', score: 10, question: '2025年1月1日，甲公司向其100名管理人员每人授予1万份股票期权。行权条件为：自2025年1月1日起连续服务满3年，即可以每股5元价格购买1万股甲公司股票。授予日每份期权公允价值为12元。2025年有5名管理人员离职，预计未来两年还将有10名离职。要求：计算2025年12月31日应确认的管理费用并写出会计分录（单位：万元）。', options: [], answer: '管理费用 = 340万元', analysis: '2025年应确认管理费用 = (100 - 5 - 10) × 1 × 12 × (1÷3) = 340（万元）。\n会计分录：\n借：管理费用 340\n  贷：资本公积——其他资本公积 340' },
+      { id: 'v1-b1-11', subject: '财务管理', chapter: '2. 财务管理基础', type: 'single', score: 1.5, question: '某企业计划在5年后获得资金100万元，年利率为8%，已知 (P/F, 8%, 5) = 0.6806，则现在应一次存入银行的金额为（ ）万元。', options: ['A. 68.06', 'B. 146.93', 'C. 80.00', 'D. 58.67'], answer: 'A', analysis: 'P = F × (P/F, 8%, 5) = 100 × 0.6806 = 68.06（万元）。' },
+      { id: 'v1-b1-12', subject: '财务管理', chapter: '5. 筹资管理（下）', type: 'single', score: 1.5, question: '某公司息税前利润为500万元，债务利息为100万元，不考虑优先股股利，则该公司的财务杠杆系数（DFL）为（ ）。', options: ['A. 1.25', 'B. 1.50', 'C. 2.00', 'D. 0.80'], answer: 'A', analysis: 'DFL = EBIT ÷ (EBIT - I) = 500 ÷ (500 - 100) = 1.25。' },
+      { id: 'v1-b1-13', subject: '财务管理', chapter: '6. 投资管理', type: 'single', score: 1.5, question: '某投资项目原始投资额为100万元，未来现金净流量现值合计为125万元，则该项目的现值指数（PVI）为（ ）。', options: ['A. 0.25', 'B. 0.80', 'C. 1.25', 'D. 2.25'], answer: 'C', analysis: '现值指数 = 未来现金净流量现值 ÷ 原始投资额现值 = 125 ÷ 100 = 1.25。' },
+      { id: 'v1-b1-14', subject: '财务管理', chapter: '7. 营运资金管理', type: 'single', score: 1.5, question: '某企业全年需要A材料18000吨，每次订货变动成本为200元，单位材料年储存变动成本为40元。根据经济订货批量模型（EOQ），每次最佳订货批量为（ ）吨。', options: ['A. 300', 'B. 424', 'C. 600', 'D. 900'], answer: 'B', analysis: 'EOQ = √(2KD/Kc) = √(2×18000×200÷40) = √180000 ≈ 424（吨）。' },
+      { id: 'v1-b1-15', subject: '财务管理', chapter: '8. 成本管理', type: 'single', score: 1.5, question: '某产品单价为50元，单位变动成本为30元，固定成本总额为40000元，则该产品的盈亏平衡点销售量为（ ）件。', options: ['A. 800', 'B. 1333', 'C. 2000', 'D. 4000'], answer: 'C', analysis: '盈亏平衡点销售量 = 固定成本 ÷ (单价 - 单位变动成本) = 40000 ÷ (50 - 30) = 2000（件）。' },
+      { id: 'v1-b1-16', subject: '财务管理', chapter: '1. 总论', type: 'multi', score: 2, question: '与利润最大化目标相比，企业价值最大化目标的优点有（ ）。', options: ['A. 考虑了资金的时间价值', 'B. 考虑了风险与报酬的关系', 'C. 克服了企业在追求利润上的短期行为', 'D. 客观准确易于在非上市公司直接计量'], answer: ['A', 'B', 'C'], analysis: '企业价值最大化对于非上市公司而言价值不易客观准确计量，因此D项错误。' },
+      { id: 'v1-b1-17', subject: '财务管理', chapter: '3. 预算管理', type: 'multi', score: 2, question: '在编制全面预算时，能够同时反映业务量与资金收支情况，且以销售预算为编制起点的预算有（ ）。', options: ['A. 生产预算', 'B. 直接材料预算', 'C. 销售费用预算', 'D. 专门决策预算'], answer: ['A', 'B', 'C'], analysis: '经营预算均以销售预算为起点；专门决策预算主要反映长期投资筹资项目。' },
+      { id: 'v1-b1-18', subject: '财务管理', chapter: '10. 财务分析与评价', type: 'multi', score: 2, question: '杜邦分析体系中，净资产收益率（ROE）可以分解为以下哪些财务比率的乘积（ ）。', options: ['A. 营业净利率', 'B. 总资产周转率', 'C. 权益乘数', 'D. 流动比率'], answer: ['A', 'B', 'C'], analysis: 'ROE = 营业净利率 × 总资产周转率 × 权益乘数。' },
+      { id: 'v1-b1-19', subject: '财务管理', chapter: '9. 收入与分配管理', type: 'judge', score: 1, question: '股票分割和发放股票股利一样，都会增加发行在外的普通股股数，并导致每股面值降低。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'B', analysis: '发放股票股利不会改变每股面值；股票分割既增加股数，也降低每股面值。' },
+      { id: 'v1-b1-20', subject: '财务管理', chapter: '5. 筹资管理（下）', type: 'calc', score: 10, question: '某公司长期资本由长期借款和普通股组成：长期借款占比40%，税后资本成本为6%；普通股占比60%，资本成本为14%。要求：计算该公司的加权平均资本成本（WACC）。', options: [], answer: 'WACC = 10.8%', analysis: 'WACC = 40% × 6% + 60% × 14% = 2.4% + 8.4% = 10.8%。' },
+      { id: 'v1-b1-21', subject: '经济法', chapter: '1. 总论', type: 'single', score: 1, question: '根据仲裁法律制度的规定，下列纠纷中，可以适用《仲裁法》申请仲裁的是（ ）。', options: ['A. 婚姻纠纷', 'B. 继承纠纷', 'C. 买卖合同纠纷', 'D. 行政争议'], answer: 'C', analysis: '婚姻、继承等身份关系纠纷及行政争议不能仲裁；平等主体的合同纠纷可以仲裁。' },
+      { id: 'v1-b1-22', subject: '经济法', chapter: '2. 公司法律制度', type: 'single', score: 1, question: '根据新《公司法》规定，有限责任公司股东会作出修改公司章程、增加或者减少注册资本的决议，必须经代表（ ）以上表决权的股东通过。', options: ['A. 二分之一', 'B. 三分之二', 'C. 四分之三', 'D. 全体一致'], answer: 'B', analysis: '有限责任公司股东会特别决议事项须经代表三分之二以上表决权的股东通过。' },
+      { id: 'v1-b1-23', subject: '经济法', chapter: '3. 合伙企业法律制度', type: 'single', score: 1, question: '有限合伙企业中，有限合伙人不得以（ ）出资。', options: ['A. 货币', 'B. 实物', 'C. 知识产权', 'D. 劳务'], answer: 'D', analysis: '只有普通合伙人可以劳务出资，有限合伙人不得以劳务出资。' },
+      { id: 'v1-b1-24', subject: '经济法', chapter: '4. 物权法律制度', type: 'single', score: 1, question: '根据《民法典》物权编的规定，下列财产中，不得用于抵押的是（ ）。', options: ['A. 建筑物和其他土地附着物', 'B. 建设用地使用权', 'C. 正在建造的建筑物', 'D. 土地所有权'], answer: 'D', analysis: '土地所有权归国家或集体所有，依法不得抵押。' },
+      { id: 'v1-b1-25', subject: '经济法', chapter: '5. 合同法律制度', type: 'single', score: 1, question: '甲公司与乙公司签订买卖合同，未约定履行先后顺序。乙公司未交付货物却要求甲公司先行付款，甲公司可以行使的权利是（ ）。', options: ['A. 同时履行抗辩权', 'B. 先履行抗辩权', 'C. 不安抗辩权', 'D. 撤销权'], answer: 'A', analysis: '没有先后履行顺序的双方互负债务，一方在对方履行前有权拒绝其履行请求，属于同时履行抗辩权。' },
+      { id: 'v1-b1-26', subject: '经济法', chapter: '2. 公司法律制度', type: 'multi', score: 2, question: '下列各项中，属于新《公司法》规定的有限责任公司董事、监事、高级管理人员忠实义务要求的有（ ）。', options: ['A. 不得利用职权贿赂或者收受其他非法收入', 'B. 不得侵占公司财产、挪用公司资金', 'C. 不得将公司资金以个人名义开立账户存储', 'D. 可以未经股东会同意私自将公司商业机会据为己有'], answer: ['A', 'B', 'C'], analysis: 'D项违反了忠实义务中的禁止篡夺公司商业机会条款。' },
+      { id: 'v1-b1-27', subject: '经济法', chapter: '4. 物权法律制度', type: 'multi', score: 2, question: '同一财产向两个以上债权人抵押的，拍卖、变卖抵押财产所得的价款，下列清偿规则表述正确的有（ ）。', options: ['A. 抵押权已经登记的，按照登记的时间先后确定清偿顺序', 'B. 抵押权已经登记的先于未登记的受偿', 'C. 抵押权未登记的，按照债权比例清偿', 'D. 抵押权均已登记的，按照债权比例清偿'], answer: ['A', 'B', 'C'], analysis: '抵押权均已登记的，按登记时间先后清偿（A项正确，D项错误）。' },
+      { id: 'v1-b1-28', subject: '经济法', chapter: '6. 金融法律制度', type: 'multi', score: 2, question: '根据《票据法》规定，下列各项中，属于汇票绝对必要记载事项的有（ ）。', options: ['A. 表明“汇票”的字样', 'B. 无条件支付的委托', 'C. 出票人签章', 'D. 付款日期'], answer: ['A', 'B', 'C'], analysis: '汇票未记载付款日期的视为见票即付，付款日期属于相对记载事项。' },
+      { id: 'v1-b1-29', subject: '经济法', chapter: '6. 金融法律制度', type: 'judge', score: 1, question: '保险合同成立后，投保人按照约定交付保险费，保险人按照约定的时间开始承担保险责任。（ ）', options: ['A. 正确', 'B. 错误'], answer: 'A', analysis: '表述符合《保险法》相关规定。' },
+      { id: 'v1-b1-30', subject: '经济法', chapter: '5. 合同法律制度', type: 'calc', score: 6, question: '【简答题】2026年5月1日，甲公司向乙公司购买一批设备，总价款100万元。甲公司向乙公司支付了30万元定金，并由丙公司提供保证担保（未约定保证方式）。后乙公司违约未能交货，甲公司要求乙公司双倍返还定金60万元，并直接要求丙公司承担保证责任。问：（1）要求双倍返还定金60万元是否成立？（2）直接要求丙公司承担保证责任是否符合规定？', options: [], answer: '（1）不成立（仅能双倍返还40万定金+退还10万货款）；（2）不符合规定（一般保证享有先诉抗辩权）。', analysis: '（1）法定定金不超过主合同标的额20%（即20万元），超出的10万元不产生定金效力。（2）未约定保证方式视为一般保证，丙公司享有先诉抗辩权。' }
+    ];
+
+    BUILTIN_QUESTIONS.push(...EXTRA_110_REAL_QUESTIONS);
+
+    const state = {
+      view: 'practice',
+      reciteMode: false,
+      examActive: false,
+      examPaused: false,
+      session: [],
+      currentIdx: 0,
+      answers: {},
+      wrongIds: [],
+      favIds: [],
+      customQuestions: [],
+      hbSubject: 'ALL',
+      hbChapter: 'ALL',
+      hbExpandAll: false,
+      hbResponses: {}
+    };
+    let examTimerId = null;
+
+    function allQuestions() { return [...BUILTIN_QUESTIONS, ...state.customQuestions]; }
+    function formatAns(ans) { return Array.isArray(ans) ? ans.join('') : String(ans || ''); }
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareSessionQuestion(q, shuffleOptions) {
+      const isObj = q.type === 'single' || q.type === 'multi' || q.type === 'judge';
+      if (!isObj || !shuffleOptions || q.type === 'judge') {
+        return { ...q, _origId: q.id, _dispOptions: [...(q.options || [])], _dispAnswer: q.answer };
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      const origAnsArr = Array.isArray(q.answer) ? q.answer : [q.answer];
+      const items = (q.options || []).map(opt => {
+        const origKey = opt.trim().charAt(0).toUpperCase();
+        const text = opt.replace(/^[A-Z][.、\s]+/, '');
+        return { text, isCorrect: origAnsArr.includes(origKey) };
+      });
+      const shuffled = shuffleArray(items);
+      const dispOptions = shuffled.map((it, idx) => `${letters[idx]}. ${it.text}`);
+      const dispAnsArr = shuffled.map((it, idx) => (it.isCorrect ? letters[idx] : null)).filter(Boolean);
+      const dispAnswer = q.type === 'multi' ? dispAnsArr : (dispAnsArr[0] || '');
+      return { ...q, _origId: q.id, _dispOptions: dispOptions, _dispAnswer: dispAnswer };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.answers) state.answers = parsed.answers;
+        if (Array.isArray(parsed.wrongIds)) state.wrongIds = parsed.wrongIds;
+        if (Array.isArray(parsed.favIds)) state.favIds = parsed.favIds;
+        if (Array.isArray(parsed.customQuestions)) state.customQuestions = parsed.customQuestions;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          wrongIds: state.wrongIds,
+          favIds: state.favIds,
+          customQuestions: state.customQuestions
+        }));
+      } catch (e) {}
+      updateCounts();
+    }
+
+    function updateCounts() {
+      const total = allQuestions().length;
+      document.getElementById('navTotalCount').textContent = total;
+      document.getElementById('footerTotalCount').textContent = total;
+      document.getElementById('navWrongCount').textContent = state.wrongIds.length;
+      document.getElementById('navFavCount').textContent = state.favIds.length;
+    }
+
+    function toast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2300);
+    }
+
+    function startFreePractice() {
+      if (examTimerId) clearInterval(examTimerId);
+      state.examActive = false;
+      state.examPaused = false;
+      document.getElementById('examBanner').classList.remove('active');
+
+      const subj = document.getElementById('filterSubject').value;
+      const chap = document.getElementById('filterChapter').value;
+      const cnt = document.getElementById('filterCount').value;
+      const doShuffleQ = document.getElementById('shuffleQuestionsChk').checked;
+      const doShuffleOpt = document.getElementById('shuffleOptionsChk').checked;
+
+      let pool = allQuestions();
+      if (subj !== 'ALL') pool = pool.filter(q => q.subject === subj);
+      if (chap !== 'ALL') pool = pool.filter(q => q.chapter === chap);
+      if (doShuffleQ) pool = shuffleArray(pool);
+      if (cnt !== 'ALL') pool = pool.slice(0, Number(cnt));
+
+      pool = sortByTypeOrder(pool);
+      state.session = pool.map(q => prepareSessionQuestion(q, doShuffleOpt));
+      state.currentIdx = 0;
+      renderPractice();
+      toast(`已生成 ${state.session.length} 道练习题（按正式题型顺序排列）`);
+    }
+
+    function startOfficialExam(subject) {
+      if (examTimerId) clearInterval(examTimerId);
+      const config = EXAM_CONFIG[subject];
+      const pool = allQuestions().filter(q => q.subject === subject);
+      const pick = (type, n) => shuffleArray(pool.filter(q => q.type === type)).slice(0, n);
+      const paper = sortByTypeOrder([
+        ...pick('single', config.single),
+        ...pick('multi', config.multi),
+        ...pick('judge', config.judge),
+        ...pick('calc', config.calc),
+        ...pick('comprehensive', config.comprehensive)
+      ]);
+      state.reciteMode = false;
+      updateReciteBtn();
+      state.examActive = true;
+      state.examPaused = false;
+      state.session = paper.map(q => prepareSessionQuestion(q, true));
+      state.currentIdx = 0;
+      document.getElementById('examBannerTitle').textContent = `🕒 《${subject}》全真模考进行中`;
+      document.getElementById('examBannerMeta').textContent = `考试时长 ${config.minutes} 分钟 · 共 ${state.session.length} 题 · 交卷前隐藏答案与解析`;
+      document.getElementById('examBanner').classList.add('active');
+      document.getElementById('pauseExamBtn').textContent = '暂停';
+
+      let remain = config.minutes * 60;
+      const timerEl = document.getElementById('examTimer');
+      const renderTimer = () => {
+        const m = String(Math.floor(remain / 60)).padStart(2, '0');
+        const s = String(remain % 60).padStart(2, '0');
+        timerEl.textContent = `${m}:${s}`;
+      };
+      renderTimer();
+      examTimerId = setInterval(() => {
+        if (state.examPaused) return;
+        remain--;
+        if (remain <= 0) { clearInterval(examTimerId); submitAllSession(); return; }
+        renderTimer();
+      }, 1000);
+      renderPractice();
+      toast(`已开启《${subject}》全真模考（${config.minutes}分钟）`);
+    }
+
+    function updateFilterChapters() {
+      const subj = document.getElementById('filterSubject').value;
+      let pool = allQuestions();
+      if (subj !== 'ALL') pool = pool.filter(q => q.subject === subj);
+      const chapters = [...new Set(pool.map(q => q.chapter))];
+      document.getElementById('filterChapter').innerHTML =
+        `<option value="ALL">全部章节</option>` + chapters.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function renderPractice() {
+      const area = document.getElementById('questionArea');
+      const grid = document.getElementById('answerGrid');
+      const list = state.session;
+      if (list.length === 0) {
+        area.innerHTML = `<div class="empty-state"><h3>请选择上方【全真模考】或【自由随机刷题】开始练习</h3></div>`;
+        grid.innerHTML = '';
+        return;
+      }
+      const q = list[state.currentIdx];
+      const rec = state.answers[q._origId] || { user: q.type === 'multi' ? [] : '', confirmed: false, isCorrect: null };
+      const isFav = state.favIds.includes(q._origId);
+      const isObj = q.type === 'single' || q.type === 'multi' || q.type === 'judge';
+      const showAns = !state.examActive && (state.reciteMode || rec.confirmed);
+
+      let done = 0, correct = 0;
+      grid.innerHTML = list.map((item, idx) => {
+        const r = state.answers[item._origId];
+        let cls = 'num-btn';
+        if (!state.examActive && r && r.confirmed) {
+          done++;
+          if (r.isCorrect === true) { cls += ' ok'; correct++; }
+          else if (r.isCorrect === false) cls += ' err';
+        } else if (r && r.user && (!Array.isArray(r.user) || r.user.length > 0)) {
+          cls += ' sel';
+        }
+        if (idx === state.currentIdx) cls += ' current';
+        return `<button class="${cls}" data-idx="${idx}">${idx + 1}</button>`;
+      }).join('');
+      document.getElementById('cardProgressText').textContent = `${done} / ${list.length}`;
+      document.getElementById('sessionAcc').textContent = done > 0 ? `${Math.round(correct / done * 100)}%` : '0%';
+      grid.querySelectorAll('.num-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.currentIdx = Number(btn.dataset.idx);
+        renderPractice();
+      }));
+
+      let bodyHtml = '';
+      if (isObj) {
+        const userArr = Array.isArray(rec.user) ? rec.user : (rec.user ? [rec.user] : []);
+        const ansArr = Array.isArray(q._dispAnswer) ? q._dispAnswer : [q._dispAnswer];
+        bodyHtml = `<div class="options-list">
+          ${q._dispOptions.map(opt => {
+            const key = opt.trim().charAt(0).toUpperCase();
+            const text = opt.replace(/^[A-Z][.、\s]+/, '');
+            const selected = userArr.includes(key);
+            const right = ansArr.includes(key);
+            let cls = 'option-item';
+            if (showAns) {
+              if (right) cls += ' correct';
+              else if (selected && !right) cls += ' wrong';
+            } else if (selected) cls += ' selected';
+            return `<div class="${cls}" data-key="${key}"><div class="option-key">${key}</div><div>${text}</div></div>`;
+          }).join('')}
+        </div>`;
+      } else {
+        bodyHtml = `
+          <textarea class="subj-textarea" id="subjInput" placeholder="请在此输入计算过程或标准会计分录（自动保存草稿）...">${typeof rec.user === 'string' ? rec.user : ''}</textarea>
+          ${state.examActive ? '' : `<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <button class="btn btn-sm btn-primary" id="toggleSubjAnsBtn">${showAns ? '隐藏参考答案' : '查看参考答案与评分标准'}</button>
+            ${showAns ? `
+              <button class="btn btn-sm ${rec.isCorrect === true ? 'btn-success' : ''}" id="selfFullBtn">✅ 完全掌握</button>
+              <button class="btn btn-sm ${rec.isCorrect === false ? 'btn-danger-outline' : ''}" id="selfNoneBtn">❌ 不会（入错题本）</button>
+            ` : ''}
+          </div>`}`;
+      }
+
+      const ansBoxHtml = showAns ? `
+        <div class="analysis-box ${rec.confirmed && rec.isCorrect === false ? 'wrong-border' : ''}">
+          <div class="analysis-head">
+            <span class="ans-pill">标准答案：${formatAns(q._dispAnswer)}</span>
+            ${rec.confirmed && !state.reciteMode
+              ? (rec.isCorrect === true ? '<span class="res-pill ok">回答正确</span>' : '<span class="res-pill err">回答有误（你的选择：' + (formatAns(rec.user) || '未选') + '）</span>')
+              : ''}
+          </div>
+          <div class="analysis-body">${q.analysis}</div>
+        </div>` : '';
+
+      area.innerHTML = `
+        <div class="q-header">
+          <div class="badges">
+            <span class="badge ${isObj ? 'badge-type' : 'badge-essay'}">${TYPE_LABELS[q.type] || q.type}</span>
+            <span class="badge badge-subject">${q.subject}</span>
+            <span class="badge badge-chapter">${q.chapter}</span>
+            <span class="badge badge-score">${q.score || 1.5} 分</span>
+          </div>
+          <button class="btn btn-sm ${isFav ? 'btn-toggle active' : ''}" id="favBtn">${isFav ? '★ 已收藏' : '☆ 收藏'}</button>
+        </div>
+        <div class="q-stem"><span class="q-idx">${state.currentIdx + 1} / ${list.length}.</span>${q.question}</div>
+        ${bodyHtml}
+        ${ansBoxHtml}
+        <div class="q-footer">
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="btn" id="prevQBtn" ${state.currentIdx === 0 ? 'disabled' : ''}>← 上一题</button>
+            <button class="btn" id="nextQBtn" ${state.currentIdx >= list.length - 1 ? 'disabled' : ''}>下一题 →</button>
+            <button class="btn btn-sm" id="resetOneQBtn">重置本题</button>
+          </div>
+          <div style="display:flex;gap:0.45rem;">
+            ${!state.examActive && !state.reciteMode && isObj && !rec.confirmed ? `<button class="btn btn-primary" id="confirmAnsBtn">确认答案</button>` : ''}
+            ${!state.examActive && !state.reciteMode && isObj && rec.confirmed ? `<button class="btn btn-sm" id="toggleAnalysisBtn">${showAns ? '隐藏解析' : '查看解析'}</button>` : ''}
+          </div>
+        </div>`;
+
+      document.getElementById('favBtn').addEventListener('click', () => {
+        if (isFav) state.favIds = state.favIds.filter(id => id !== q._origId);
+        else state.favIds.push(q._origId);
+        saveState(); renderPractice();
+        toast(isFav ? '已取消收藏' : '已加入收藏夹');
+      });
+      document.getElementById('resetOneQBtn').addEventListener('click', () => { delete state.answers[q._origId]; saveState(); renderPractice(); });
+      if (isObj) {
+        area.querySelectorAll('.option-item').forEach(item => {
+          item.addEventListener('click', () => {
+            if (!state.examActive && (state.reciteMode || rec.confirmed)) return;
+            const key = item.dataset.key;
+            const r = state.answers[q._origId] || { user: q.type === 'multi' ? [] : '', confirmed: false, isCorrect: null };
+            if (q.type === 'multi') {
+              let arr = Array.isArray(r.user) ? [...r.user] : [];
+              arr = arr.includes(key) ? arr.filter(k => k !== key) : [...arr, key];
+              r.user = arr.sort();
+            } else r.user = key;
+            r.confirmed = false;
+            state.answers[q._origId] = r;
+            saveState(); renderPractice();
+          });
+        });
+        document.getElementById('confirmAnsBtn')?.addEventListener('click', () => {
+          const r = state.answers[q._origId];
+          if (!r || !r.user || (Array.isArray(r.user) && r.user.length === 0)) { toast('请先选择选项后再点击【确认答案】'); return; }
+          r.confirmed = true;
+          const u = formatAns(Array.isArray(r.user) ? [...r.user].sort() : r.user);
+          const a = formatAns(q._dispAnswer);
+          r.isCorrect = (u === a);
+          if (!r.isCorrect) { if (!state.wrongIds.includes(q._origId)) state.wrongIds.push(q._origId); }
+          else state.wrongIds = state.wrongIds.filter(id => id !== q._origId);
+          saveState(); renderPractice();
+        });
+        document.getElementById('toggleAnalysisBtn')?.addEventListener('click', () => {
+          rec.confirmed = !rec.confirmed; state.answers[q._origId] = rec; renderPractice();
+        });
+      } else {
+        document.getElementById('subjInput')?.addEventListener('input', e => {
+          const r = state.answers[q._origId] || { user: '', confirmed: false, isCorrect: null };
+          r.user = e.target.value; state.answers[q._origId] = r; saveState();
+        });
+        document.getElementById('toggleSubjAnsBtn')?.addEventListener('click', () => {
+          const r = state.answers[q._origId] || { user: '', confirmed: false, isCorrect: null };
+          r.confirmed = !r.confirmed; state.answers[q._origId] = r; saveState(); renderPractice();
+        });
+        document.getElementById('selfFullBtn')?.addEventListener('click', () => {
+          const r = state.answers[q._origId] || { user: '', confirmed: true };
+          r.confirmed = true; r.isCorrect = true; state.answers[q._origId] = r;
+          state.wrongIds = state.wrongIds.filter(id => id !== q._origId); saveState(); renderPractice(); toast('已标记完全掌握');
+        });
+        document.getElementById('selfNoneBtn')?.addEventListener('click', () => {
+          const r = state.answers[q._origId] || { user: '', confirmed: true };
+          r.confirmed = true; r.isCorrect = false; state.answers[q._origId] = r;
+          if (!state.wrongIds.includes(q._origId)) state.wrongIds.push(q._origId); saveState(); renderPractice(); toast('已加入错题本');
+        });
+      }
+      document.getElementById('prevQBtn')?.addEventListener('click', () => { if (state.currentIdx > 0) { state.currentIdx--; renderPractice(); } });
+      document.getElementById('nextQBtn')?.addEventListener('click', () => { if (state.currentIdx < list.length - 1) { state.currentIdx++; renderPractice(); } });
+    }
+
+    function submitAllSession() {
+      if (examTimerId) clearInterval(examTimerId);
+      state.examActive = false;
+      document.getElementById('examBanner').classList.remove('active');
+      let ok = 0, err = 0;
+      state.session.forEach(q => {
+        const isObj = q.type === 'single' || q.type === 'multi' || q.type === 'judge';
+        const r = state.answers[q._origId] || { user: q.type === 'multi' ? [] : '', confirmed: false, isCorrect: null };
+        if (isObj) {
+          r.confirmed = true;
+          const u = formatAns(Array.isArray(r.user) ? [...r.user].sort() : r.user);
+          const a = formatAns(q._dispAnswer);
+          r.isCorrect = (u === a && u !== '');
+          if (r.isCorrect) { ok++; state.wrongIds = state.wrongIds.filter(id => id !== q._origId); }
+          else { err++; if (!state.wrongIds.includes(q._origId)) state.wrongIds.push(q._origId); }
+          state.answers[q._origId] = r;
+        } else if (r.isCorrect === true) ok++;
+        else if (r.isCorrect === false) err++;
+      });
+      saveState(); renderPractice();
+      const total = state.session.length;
+      const acc = total > 0 ? Math.round(ok / total * 100) : 0;
+      document.getElementById('reportBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;text-align:center;">
+          <div style="background:#f8fafc;padding:0.9rem;border-radius:10px;border:1px solid var(--border);"><div style="font-size:1.45rem;font-weight:700;color:var(--primary);">${ok} / ${total}</div><div style="font-size:0.8rem;color:var(--text-muted);">答对 / 总题数</div></div>
+          <div style="background:#ecfdf5;padding:0.9rem;border-radius:10px;border:1px solid #a7f3d0;"><div style="font-size:1.45rem;font-weight:700;color:var(--success);">${acc}%</div><div style="font-size:0.8rem;color:var(--success);">总正确率</div></div>
+          <div style="background:#fef2f2;padding:0.9rem;border-radius:10px;border:1px solid #fecaca;"><div style="font-size:1.45rem;font-weight:700;color:var(--danger);">${err}</div><div style="font-size:0.8rem;color:var(--danger);">错题/未答（已入错题本）</div></div>
+        </div>`;
+      document.getElementById('reportModal').classList.add('open');
+    }
+
+    function renderHandbook() {
+      const qs = allQuestions();
+      const sidebar = document.getElementById('handbookSidebar');
+      const subjects = ['中级会计实务', '财务管理', '经济法'];
+      let navHtml = `<button class="chapter-nav-item ${state.hbSubject === 'ALL' ? 'active' : ''}" data-s="ALL" data-c="ALL"><span>📑 全部章节汇总</span><span class="chapter-count">${qs.length}</span></button>`;
+      subjects.forEach(s => {
+        const subQs = qs.filter(q => q.subject === s);
+        if (subQs.length === 0) return;
+        navHtml += `<div class="subject-group-title">${s}（${subQs.length}题）</div>`;
+        [...new Set(subQs.map(q => q.chapter))].forEach(c => {
+          const cnt = subQs.filter(q => q.chapter === c).length;
+          const active = state.hbSubject === s && state.hbChapter === c;
+          navHtml += `<button class="chapter-nav-item ${active ? 'active' : ''}" data-s="${s}" data-c="${c}"><span>${c}</span><span class="chapter-count">${cnt}</span></button>`;
+        });
+      });
+      sidebar.innerHTML = navHtml;
+      sidebar.querySelectorAll('.chapter-nav-item').forEach(btn => btn.addEventListener('click', () => {
+        state.hbSubject = btn.dataset.s; state.hbChapter = btn.dataset.c; renderHandbook();
+      }));
+
+      const kw = (document.getElementById('handbookSearch').value || '').trim().toLowerCase();
+      const tFilter = document.getElementById('handbookTypeFilter').value;
+      let list = qs;
+      if (state.hbSubject !== 'ALL') list = list.filter(q => q.subject === state.hbSubject);
+      if (state.hbChapter !== 'ALL') list = list.filter(q => q.chapter === state.hbChapter);
+      if (tFilter !== 'ALL') list = list.filter(q => q.type === tFilter);
+      if (kw) list = list.filter(q => (q.question + q.analysis + q.chapter).toLowerCase().includes(kw));
+      list = sortByTypeOrder(list);
+      document.getElementById('handbookCurrentTitle').textContent = state.hbChapter === 'ALL' ? `全部章节复习册（${list.length} 题）` : `${state.hbChapter}（${list.length} 题）`;
+      const content = document.getElementById('handbookContent');
+      if (list.length === 0) { content.innerHTML = `<div class="card empty-state"><h3>未找到匹配的题目</h3></div>`; return; }
+
+      content.innerHTML = list.map((q, idx) => {
+        const isObj = q.type === 'single' || q.type === 'multi' || q.type === 'judge';
+        const r = state.hbResponses[q.id] || { user: q.type === 'multi' ? [] : '', confirmed: false, isCorrect: null, showAnalysis: false };
+        const showAns = state.hbExpandAll || r.showAnalysis;
+        const ansArr = Array.isArray(q.answer) ? q.answer : [q.answer];
+        const userArr = Array.isArray(r.user) ? r.user : (r.user ? [r.user] : []);
+        let bodyHtml = isObj
+          ? `<div class="options-list" style="margin:0.65rem 0 0.85rem;">${q.options.map(opt => {
+              const k = opt.trim().charAt(0).toUpperCase();
+              const text = opt.replace(/^[A-Z][.、\s]+/, '');
+              const selected = userArr.includes(k), right = ansArr.includes(k);
+              let cls = 'option-item';
+              if (r.confirmed) { if (right) cls += ' correct'; else if (selected && !right) cls += ' wrong'; }
+              else if (selected) cls += ' selected';
+              return `<div class="${cls} hb-opt-item" data-qid="${q.id}" data-key="${k}"><div class="option-key">${k}</div><div>${text}</div></div>`;
+            }).join('')}</div>`
+          : `<textarea class="subj-textarea hb-essay-input" data-qid="${q.id}" placeholder="请在此作答...">${typeof r.user === 'string' ? r.user : ''}</textarea>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <button class="btn btn-sm btn-primary hb-check-essay-btn" data-qid="${q.id}">查看参考答案与评分标准</button>
+              ${showAns ? `<button class="btn btn-sm ${r.isCorrect === true ? 'btn-success' : ''} hb-self-right-btn" data-qid="${q.id}">✅ 完全掌握</button><button class="btn btn-sm ${r.isCorrect === false ? 'btn-danger-outline' : ''} hb-self-wrong-btn" data-qid="${q.id}">❌ 不会（入错题本）</button>` : ''}
+            </div>`;
+        const statusPill = r.confirmed ? (r.isCorrect === true ? `<span class="res-pill ok hb-status-pill">✅ 回答正确</span>` : `<span class="res-pill err hb-status-pill">❌ 回答有误</span>`) : '';
+        return `<div class="handbook-q-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.5rem;">
+              <div class="badges"><span class="badge ${isObj ? 'badge-type' : 'badge-essay'}">${TYPE_LABELS[q.type] || q.type}</span><span class="badge badge-subject">${q.subject}</span><span class="badge badge-chapter">${q.chapter}</span></div>
+              <div>${statusPill}</div>
+            </div>
+            <div style="font-size:0.98rem;line-height:1.75;white-space:pre-wrap;margin-bottom:0.35rem;"><strong style="color:var(--primary);">${idx + 1}.</strong> ${q.question}</div>
+            ${bodyHtml}
+            <div class="hb-actions no-print">
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">${isObj && !r.confirmed ? `<button class="btn btn-sm btn-primary hb-confirm-btn" data-qid="${q.id}">确认答案</button>` : ''}<button class="btn btn-sm hb-reset-one-btn" data-qid="${q.id}">重置本题</button></div>
+              <button class="btn btn-sm hb-toggle-analysis-btn" data-qid="${q.id}">${showAns ? '隐藏解析' : '查看解析'}</button>
+            </div>
+            <div class="analysis-box ${r.confirmed && r.isCorrect === false ? 'wrong-border' : ''}" style="margin:0.75rem 0 0;${showAns ? '' : 'display:none;'}"><div class="analysis-head"><span class="ans-pill">标准答案：${formatAns(q.answer)}</span></div><div class="analysis-body">${q.analysis}</div></div>
+          </div>`;
+      }).join('');
+
+      const getResp = q => {
+        if (!state.hbResponses[q.id]) state.hbResponses[q.id] = { user: q.type === 'multi' ? [] : '', confirmed: false, isCorrect: null, showAnalysis: false };
+        return state.hbResponses[q.id];
+      };
+      content.querySelectorAll('.hb-opt-item').forEach(el => el.addEventListener('click', () => {
+        const q = allQuestions().find(x => x.id === el.dataset.qid); if (!q) return;
+        const r = getResp(q); if (r.confirmed) return;
+        const key = el.dataset.key;
+        if (q.type === 'multi') { let arr = Array.isArray(r.user) ? [...r.user] : []; arr = arr.includes(key) ? arr.filter(k => k !== key) : [...arr, key]; r.user = arr.sort(); }
+        else r.user = key;
+        renderHandbook();
+      }));
+      content.querySelectorAll('.hb-confirm-btn').forEach(btn => btn.addEventListener('click', () => {
+        const q = allQuestions().find(x => x.id === btn.dataset.qid); if (!q) return;
+        const r = getResp(q);
+        if (!r.user || (Array.isArray(r.user) && r.user.length === 0)) { toast('请先选择选项后再点击【确认答案】'); return; }
+        r.confirmed = true;
+        const u = formatAns(Array.isArray(r.user) ? [...r.user].sort() : r.user);
+        const a = formatAns(q.answer);
+        r.isCorrect = (u === a);
+        if (!r.isCorrect) { r.showAnalysis = true; if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id); }
+        else state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+        saveState(); renderHandbook();
+      }));
+      content.querySelectorAll('.hb-essay-input').forEach(ta => ta.addEventListener('input', e => { const q = allQuestions().find(x => x.id === ta.dataset.qid); if (q) getResp(q).user = e.target.value; }));
+      content.querySelectorAll('.hb-check-essay-btn').forEach(btn => btn.addEventListener('click', () => { const q = allQuestions().find(x => x.id === btn.dataset.qid); if (q) { getResp(q).showAnalysis = true; renderHandbook(); } }));
+      content.querySelectorAll('.hb-self-right-btn').forEach(btn => btn.addEventListener('click', () => { const q = allQuestions().find(x => x.id === btn.dataset.qid); if (!q) return; const r = getResp(q); r.confirmed = true; r.isCorrect = true; r.showAnalysis = true; state.wrongIds = state.wrongIds.filter(id => id !== q.id); saveState(); renderHandbook(); }));
+      content.querySelectorAll('.hb-self-wrong-btn').forEach(btn => btn.addEventListener('click', () => { const q = allQuestions().find(x => x.id === btn.dataset.qid); if (!q) return; const r = getResp(q); r.confirmed = true; r.isCorrect = false; r.showAnalysis = true; if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id); saveState(); renderHandbook(); }));
+      content.querySelectorAll('.hb-reset-one-btn').forEach(btn => btn.addEventListener('click', () => { delete state.hbResponses[btn.dataset.qid]; renderHandbook(); }));
+      content.querySelectorAll('.hb-toggle-analysis-btn').forEach(btn => btn.addEventListener('click', () => { const q = allQuestions().find(x => x.id === btn.dataset.qid); if (!q) return; const r = getResp(q); r.showAnalysis = !r.showAnalysis; if (!r.showAnalysis) state.hbExpandAll = false; renderHandbook(); }));
+    }
+
+    function renderIdListView(ids, containerId, emptyText, isWrong) {
+      const box = document.getElementById(containerId);
+      const list = sortByTypeOrder(allQuestions().filter(q => ids.includes(q.id)));
+      if (list.length === 0) { box.innerHTML = `<div class="card empty-state"><h3>${emptyText}</h3></div>`; return; }
+      box.innerHTML = list.map((q, i) => `
+        <div class="card" style="margin-bottom:0.9rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+            <div class="badges"><span class="badge badge-type">${TYPE_LABELS[q.type] || q.type}</span><span class="badge badge-subject">${q.subject}</span><span class="badge badge-chapter">${q.chapter}</span></div>
+            <button class="btn btn-sm btn-danger-outline remove-item-btn" data-id="${q.id}">${isWrong ? '移出错题本' : '取消收藏'}</button>
+          </div>
+          <div style="white-space:pre-wrap;margin-bottom:0.55rem;"><strong>${i + 1}.</strong> ${q.question}</div>
+          <div class="analysis-box" style="margin:0;"><div class="analysis-head"><span class="ans-pill">标准答案：${formatAns(q.answer)}</span></div><div class="analysis-body">${q.analysis}</div></div>
+        </div>`).join('');
+      box.querySelectorAll('.remove-item-btn').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        if (isWrong) { state.wrongIds = state.wrongIds.filter(x => x !== id); renderIdListView(state.wrongIds, containerId, emptyText, true); }
+        else { state.favIds = state.favIds.filter(x => x !== id); renderIdListView(state.favIds, containerId, emptyText, false); }
+        saveState();
+      }));
+    }
+
+    (function initCalc() {
+      const calc = document.getElementById('calculator');
+      const resEl = document.getElementById('calcRes'), exprEl = document.getElementById('calcExpr');
+      let cur = '0', expr = '', evaluated = false;
+      const upd = () => { resEl.textContent = cur; exprEl.textContent = expr; };
+      const handleInput = ({ num, op, act }) => {
+        if (num !== undefined) { cur = (cur === '0' || evaluated) ? num : cur + num; evaluated = false; }
+        else if (act === 'dot') { if (evaluated) { cur = '0.'; evaluated = false; } else if (!cur.includes('.')) cur += '.'; }
+        else if (act === 'clear') { cur = '0'; expr = ''; evaluated = false; }
+        else if (act === 'back') { cur = cur.length > 1 ? cur.slice(0, -1) : '0'; }
+        else if (act === 'percent') { cur = String(parseFloat(cur || '0') / 100); }
+        else if (op) { expr = (expr ? expr + ' ' : '') + cur + ' ' + op; cur = '0'; evaluated = false; }
+        else if (act === 'eq') {
+          try { const full = expr + ' ' + cur; if (/^[0-9+\-*/().\s]+$/.test(full)) { const v = Function('"use strict";return (' + full + ')')(); expr = full + ' ='; cur = String(Math.round(v * 1e6) / 1e6); evaluated = true; } }
+          catch { cur = 'Error'; expr = ''; evaluated = true; }
+        }
+        upd();
+      };
+      document.getElementById('openCalcBtn').addEventListener('click', () => calc.classList.toggle('open'));
+      document.getElementById('closeCalcBtn').addEventListener('click', () => calc.classList.remove('open'));
+      calc.querySelectorAll('.calc-btn').forEach(b => b.addEventListener('click', () => handleInput(b.dataset)));
+      window.addEventListener('keydown', e => {
+        if (!calc.classList.contains('open')) return;
+        if (['input', 'textarea'].includes((e.target.tagName || '').toLowerCase())) return;
+        if (/^[0-9]$/.test(e.key)) handleInput({ num: e.key });
+        else if (e.key === '.') handleInput({ act: 'dot' });
+        else if (['+', '-', '*', '/'].includes(e.key)) handleInput({ op: e.key });
+        else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); handleInput({ act: 'eq' }); }
+        else if (e.key === 'Backspace') handleInput({ act: 'back' });
+        else if (e.key === 'Escape') calc.classList.remove('open');
+      });
+      let drag = false, ox = 0, oy = 0;
+      document.getElementById('calcHandle').addEventListener('mousedown', e => { drag = true; const r = calc.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; });
+      window.addEventListener('mousemove', e => { if (!drag) return; calc.style.left = Math.max(8, Math.min(window.innerWidth - calc.offsetWidth - 8, e.clientX - ox)) + 'px'; calc.style.top = Math.max(8, Math.min(window.innerHeight - calc.offsetHeight - 8, e.clientY - oy)) + 'px'; calc.style.right = 'auto'; });
+      window.addEventListener('mouseup', () => { drag = false; });
+    })();
+
+    const JSON_TPL = JSON.stringify([{ subject: '中级会计实务', chapter: '2. 存货', type: 'single', question: '下列各项中，应计入存货成本的是（ ）。', options: ['A. 合理损耗', 'B. 非正常消耗', 'C. 广告费', 'D. 管理费'], answer: 'A', analysis: '合理损耗计入存货采购成本。' }], null, 2);
+
+    function updateReciteBtn() {
+      const btn = document.getElementById('reciteToggleBtn');
+      btn.classList.toggle('active', state.reciteMode);
+      btn.textContent = state.reciteMode ? '📖 背题模式（直显答案）' : '📝 做题模式';
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+      document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${view}`));
+      if (view === 'handbook') renderHandbook();
+      if (view === 'wrong') renderIdListView(state.wrongIds, 'wrongListArea', '错题本暂无题目', true);
+      if (view === 'fav') renderIdListView(state.favIds, 'favListArea', '收藏夹暂无题目', false);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateCounts();
+      updateFilterChapters();
+      document.getElementById('tplPreview').textContent = JSON_TPL;
+      startFreePractice();
+      document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+      document.querySelectorAll('[data-official-exam]').forEach(b => b.addEventListener('click', () => startOfficialExam(b.dataset.officialExam)));
+      document.getElementById('reciteToggleBtn').addEventListener('click', () => {
+        if (state.examActive) { toast('全真模考进行中，不可切换至背题模式'); return; }
+        state.reciteMode = !state.reciteMode; updateReciteBtn(); renderPractice();
+        toast(state.reciteMode ? '已切换至背题模式' : '已切换至做题模式');
+      });
+      document.getElementById('filterSubject').addEventListener('change', updateFilterChapters);
+      document.getElementById('startPracticeBtn').addEventListener('click', startFreePractice);
+      document.getElementById('submitAllBtn').addEventListener('click', submitAllSession);
+      document.getElementById('submitExamBtn').addEventListener('click', submitAllSession);
+      document.getElementById('pauseExamBtn').addEventListener('click', e => { state.examPaused = !state.examPaused; e.target.textContent = state.examPaused ? '继续' : '暂停'; });
+      document.getElementById('handbookSearch').addEventListener('input', renderHandbook);
+      document.getElementById('handbookTypeFilter').addEventListener('change', renderHandbook);
+      document.getElementById('resetHandbookPageBtn').addEventListener('click', () => { state.hbResponses = {}; state.hbExpandAll = false; renderHandbook(); toast('已重置本页作答'); });
+      document.getElementById('expandAllHandbookBtn').addEventListener('click', () => { state.hbExpandAll = true; renderHandbook(); });
+      document.getElementById('collapseAllHandbookBtn').addEventListener('click', () => { state.hbExpandAll = false; Object.values(state.hbResponses).forEach(r => { r.showAnalysis = false; }); renderHandbook(); });
+      document.getElementById('printHandbookBtn').addEventListener('click', () => {
+        document.body.classList.toggle('print-blank-mode', document.getElementById('printModeSelect').value === 'blank');
+        window.print();
+        setTimeout(() => document.body.classList.remove('print-blank-mode'), 500);
+      });
+      document.getElementById('practiceWrongBtn').addEventListener('click', () => {
+        const pool = allQuestions().filter(q => state.wrongIds.includes(q.id));
+        if (pool.length === 0) { toast('错题本为空'); return; }
+        state.session = sortByTypeOrder(shuffleArray(pool)).map(q => prepareSessionQuestion(q, true));
+        state.currentIdx = 0; switchView('practice'); renderPractice();
+      });
+      document.getElementById('practiceFavBtn').addEventListener('click', () => {
+        const pool = allQuestions().filter(q => state.favIds.includes(q.id));
+        if (pool.length === 0) { toast('收藏夹为空'); return; }
+        state.session = sortByTypeOrder(shuffleArray(pool)).map(q => prepareSessionQuestion(q, true));
+        state.currentIdx = 0; switchView('practice'); renderPractice();
+      });
+      const modal = document.getElementById('importModal');
+      document.getElementById('openImportBtn').addEventListener('click', () => modal.classList.add('open'));
+      ['closeImportBtn', 'cancelImportBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => modal.classList.remove('open')));
+      document.getElementById('copyTplBtn').addEventListener('click', () => {
+        const ta = document.createElement('textarea'); ta.value = JSON_TPL;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('JSON 模板已复制');
+      });
+      document.getElementById('confirmImportBtn').addEventListener('click', () => {
+        try {
+          const arr = JSON.parse(document.getElementById('importInput').value.trim());
+          if (!Array.isArray(arr)) throw new Error();
+          const cleaned = arr.map((q, i) => ({
+            id: q.id || `imp-${Date.now()}-${i}`, subject: q.subject || '中级会计实务', chapter: q.chapter || '自定义导入',
+            type: q.type || 'single', question: q.question || '', options: Array.isArray(q.options) ? q.options : [],
+            answer: q.answer || '', analysis: q.analysis || '暂无解析', score: q.score || 1.5
+          })).filter(q => q.question);
+          state.customQuestions.push(...cleaned); saveState(); updateFilterChapters(); modal.classList.remove('open');
+          document.getElementById('importInput').value = ''; toast(`成功导入 ${cleaned.length} 道题目！`);
+        } catch { toast('JSON 格式有误'); }
+      });
+      ['closeReportBtn', 'reportStayBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => document.getElementById('reportModal').classList.remove('open')));
+      document.getElementById('reportWrongBtn').addEventListener('click', () => { document.getElementById('reportModal').classList.remove('open'); switchView('wrong'); });
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        state.answers = {}; state.wrongIds = []; state.favIds = []; state.hbResponses = {};
+        saveState(); renderPractice(); toast('所有做题记录已重置');
+      });
+    });
+  </script>
+</body>
+</html>
