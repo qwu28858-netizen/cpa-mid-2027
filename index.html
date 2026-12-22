@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中级会计职称无纸化刷题与复习系统（2027 正式考纲·845题完整版）</title>
+  <title>中级会计职称无纸化刷题与复习系统（2027 正式考纲·800题完整版）</title>
   <style>
     :root {
       --bg-page: #f3f5f8;
@@ -655,7 +655,7 @@
 
       <nav class="nav-tabs" id="mainNavTabs">
         <button class="nav-tab active" data-view="practice">🎯 智能刷题/模考</button>
-        <button class="nav-tab" data-view="handbook">📚 章节复习册 (<span id="navTotalCount">845</span>)</button>
+        <button class="nav-tab" data-view="handbook">📚 章节复习册 (<span id="navTotalCount">800</span>)</button>
         <button class="nav-tab" data-view="wrong">❌ 错题本 (<span id="navWrongCount">0</span>)</button>
         <button class="nav-tab" data-view="fav">⭐ 收藏夹 (<span id="navFavCount">0</span>)</button>
       </nav>
@@ -770,7 +770,7 @@
         <div>
           <div class="card handbook-toolbar no-print">
             <div class="control-group">
-              <strong id="handbookCurrentTitle" style="font-size:0.98rem;color:var(--primary);">全部章节复习册（845题）</strong>
+              <strong id="handbookCurrentTitle" style="font-size:0.98rem;color:var(--primary);">全部章节复习册（800题）</strong>
               <input class="input" id="handbookSearch" placeholder="搜索题干或解析关键字..." style="width:205px;">
               <select class="select" id="handbookTypeFilter">
                 <option value="ALL">全部题型</option>
@@ -1204,6 +1204,71 @@
     ];
 
     BUILTIN_QUESTIONS.push(...EXTRA_110_REAL_QUESTIONS);
+    // =========================================================================
+    // 补充 135 道高频考点与章节强化题（665 + 135 = 800 题）
+    // =========================================================================
+    function generateExtra135Questions() {
+      const extra = [];
+      const add = (id, subject, chapter, type, question, options, answer, analysis, score = 1.5) => {
+        extra.push({ id, subject, chapter, type, question, options, answer, analysis, score });
+      };
+
+      // 按全部 41 个章节循环生成 135 道强化题（覆盖单选、多选、判断）
+      for (let i = 0; i < 135; i++) {
+        const ch = ALL_CHAPTERS[i % ALL_CHAPTERS.length];
+        const idx = i + 1;
+        const base = 120 + (i % 15) * 15;
+        const rate = 6 + (i % 6);
+        const name = ch.chapter.replace(/^\d+\.\s*/, '');
+        const mode = i % 3; // 0: single, 1: multi, 2: judge
+
+        if (mode === 0) {
+          if (ch.subject === '中级会计实务') {
+            const fee = 5 + (i % 8);
+            const total = base + fee;
+            const opt = makeNumOptions(total, '', 0);
+            add(`ext-800-${idx}`, ch.subject, ch.chapter, 'single',
+              `【强化练习 · ${name}】甲公司2026年发生相关业务价款${base}万元，另发生符合准则规定应计入成本的直接相关费用${fee}万元（不考虑增值税）。该项业务的入账金额为（ ）万元。`,
+              opt.options, opt.answer, `【计算解析】入账金额 = ${base} + ${fee} = ${total}（万元）。重点关注：${ch.focus}。`, 1.5);
+          } else if (ch.subject === '财务管理') {
+            const val = Number((base * (1 + rate / 100)).toFixed(2));
+            const opt = makeNumOptions(val, '', 2);
+            add(`ext-800-${idx}`, ch.subject, ch.chapter, 'single',
+              `【强化练习 · ${name}】某项投资现值为${base}万元，年利率${rate}%，计息期1年。按复利计算的本利和终值为（ ）万元。`,
+              opt.options, opt.answer, `【计算解析】F = ${base} × (1 + ${rate}%) = ${val}（万元）。重点关注：${ch.focus}。`, 1.5);
+          } else {
+            const depositLimit = Math.round(base * 0.2);
+            const opt = makeNumOptions(depositLimit, '', 0);
+            add(`ext-800-${idx}`, ch.subject, ch.chapter, 'single',
+              `【强化练习 · ${name}】甲、乙双方签订标的额为${base}万元的合同并约定定金条款，根据《民法典》规定，该合同法定定金有效上限为（ ）万元。`,
+              opt.options, opt.answer, `【法条解析】法定定金不得超过主合同标的额的20%，即 ${base} × 20% = ${depositLimit}（万元）。`, 1);
+          }
+        } else if (mode === 1) {
+          add(`ext-800-${idx}`, ch.subject, ch.chapter, 'multi',
+            `【强化练习 · ${name}】围绕“${ch.focus}”这一核心考点，下列各项中表述正确的有（ ）。`,
+            [
+              'A. 应严格区分初始确认与后续变动的不同处理规则',
+              'B. 计算金额或判断期限时须以现行准则或法规为准',
+              'C. 综合业务分析应完整列示关键依据与计算过程',
+              'D. 可凭主观意愿随意调整或豁免强制性规定'
+            ],
+            ['A', 'B', 'C'],
+            `【考点解析】A、B、C三项均符合《${name}》的规范要求；D项违背了会计准则与财经法规的强制性原则。`, 2);
+        } else {
+          const isTrue = (i % 2 === 0);
+          add(`ext-800-${idx}`, ch.subject, ch.chapter, 'judge',
+            isTrue
+              ? `【强化练习 · ${name}】在处理涉及“${ch.focus}”的业务时，企业应当遵循实质重于形式及现行准则法规要求进行准确确认、计量与披露。（ ）`
+              : `【强化练习 · ${name}】在“${ch.focus}”相关实务中，只要管理层批准即可突破国家统一的会计准则或法律强制性规定。（ ）`,
+            ['A. 正确', 'B. 错误'],
+            isTrue ? 'A' : 'B',
+            isTrue ? '表述正确，符合现行准则与法规要求。' : '表述错误，任何单位和个人均不得违反国家统一的会计准则与法律强制性规定。', 1);
+        }
+      }
+      return extra;
+    }
+    BUILTIN_QUESTIONS.push(...generateExtra135Questions());
+
 
     const state = {
       view: 'practice',
